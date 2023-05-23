@@ -1,6 +1,3 @@
-[[Image:Logo_maslab.jpg|frame]]
-
-
 O '''Maslab''' (''Multiagent Systems Lab'') é um grupo voltado para pesquisa em sistemas multiagente (MAS). Está localizado no [http://www.inf.ufrgs.br Instituto de Informática] da [http://www.ufrgs.br UFRGS] e  conta com a contribuição de professores titulares e associados, doutorandos, mestrandos e estudantes de graduação. Os tópicos de pesquisa incluem aplicações de sistemas multiagente em áreas como simulação de tráfego, controle, bioinformática, além de trabalhos relacionados a medicina, educação a distância e ''swarm intelligence''.
 
 O Maslab é um dos maiores e mais antigos grupos na área de sistemas multiagente no Brasil e na América do Sul. Atualmente  lidera vários projetos de pesquisa e tem formado recursos humanos na área (veja as diversas dissertações e teses relacionadas ao assunto).
