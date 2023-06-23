@@ -1,3 +1,6 @@
+Perguntas freqüentes sobre o funcionamento do laboratório [[Maslab | '''Maslab''']]:
+
+
 =Sobre usar o laboratórios (estrutura, contas nas máquinas, etc.) =
 
 ==Manutenção==
@@ -374,3 +377,421 @@ Estas alterações irão fazer com que o serviço PAM adicione os grupos '''audi
 #::<pre>java -version</pre>
 #:Uma saída semelhante a está deve ocorrer:
 #::<pre>java version "1.8.0_45"&#10;Java(TM) SE Runtime Environment (build 1.8.0_45-b14)&#10;Java HotSpot(TM) 64-Bit Server VM (build 25.45-b02, mixed mode)</pre>
+
+=Como criar e compartilhar sua agenda?=
+Para facilitar a marcação de seminários e atividades de grupo, compartilhamos nossas agendas de aulas e atividades acadêmicas com a profa. Ana e eventualmente com outros membros do laboratório usando o google calendar. Para fazer isto:
+#Criar um calendar no google
+#Se você já tem um e nele costuma colocar todos os seus compromisos (muitos dos quais não são relevantes para nós...), crie um outro e certifique-se que o nome deste calendar signifique algo para todos; assim um nome apropriado é por ex. Mr.Bean-UFRGS ou algo assim para identificar que se trata das '''atividades acadêmicas na UFRGS'''; não criar um novo a cada semestre mas sim atualizar o já existente !
+#Compartilhe com a profa. Ana usando a conta do gmail (a conta bazzan at inf não deve ser usada) através da opção Settings / nome do calendar / share this calendar
+#Importante: '''colocar neste calendar apenas as atividades acadêmicas relacionadas à UFRGS''' que serão em geral aulas; lembrar que o '''semestre tem início e fim''' (e estas 2 datas devem ser configuradas em cada atividade), logo evitem criar entradas no calendário que ficarão lá forever :(
+
+=Como preparar relatórios semanais?=
+Um relatório de andamento das atividades deve ser enviado por email semanalmente para a professora Ana. 
+Evite usar anexos (a nao ser que seja necessário). Escreva o relatorio no proprio corpo da mensagem em texto puro. 
+O objetivo é duplo: não apenas informar o orientador mas também servir de guia para que o relatório parcial ou final da bolsa seja feito.
+O conteúdo deve versar sobre as '''atividades de pesquisa relacionadas à bolsa''' (alunos de graduação) ou dissertação/tese (alunos do PPGC). Atividades triviais ligadas a disciplinas não devem ser incluídas, exceto se solicitadas. O mesmo se refere a outras atividades como viagem etc. Se nada foi realizado (o que não é bom...) o motivo deve ser relatado. 
+O dia de entrega deve ser previamente definido com a mesma. Idealmente as sextas-feiras devem ser evitadas, de modo que haja tempo hábil para uma discussão com a professora na mesma semana. 
+ATENÇÃO: a cada novo envio, usar reply all ao email anterior (isto significa que você deve se incluir entre os recipientes), de modo que o histórico seja mantido e o email mais recente contenha todo o passado. '''Inserir o texto mais recente no topo e não no final da mensagem'''.
+
+=Como escrever documentos técnicos e científicos?=
+
+Antes de mais nada, algumas recomendações sobre termos técnicos em português. Termos coloquias como carros, sinaleira, etc. devem ser evitados. É preciso usar os termos técnicos apropriados.
+
+*Links úteis para escrita científica
+** [http://www.escritacientifica.com/pt-BR/?option=com_content&view=article&id=5&Itemid=110 Novo curso de escríta científica]
+** [https://www.annaclemens.com/blog-overview/ Tips for Writing Scientific Papers by Anna Clemens]
+** [http://www.meneguzzi.eu/felipe/writing.shtml Writing and Presentation Tips]
+** [https://www.nature.com/articles/d41586-018-02404-4 How to write a first-class paper]
+** [https://www.youtube.com/watch?v=ZEyyKJai6kY Secrets of Publishing Research Papers]
+** [https://www.inf.ufrgs.br/~mrpritt/2015-Ruiz/Ruiz-Writing%20Good%20Papers%20(2015).pdf Palestra "Writing (and publishing) research papers: Editor's secrets"]
+** [https://www.youtube.com/watch?v=mg_xpd-xk9c&list=PLMmWegTl-vzV7ScJqOiXI-p0QamOE8hBy Método Lógico para Redação Científica Internacional] do [https://www.igvec.com/ Dr. Gilson Luiz Volpato]
+** [http://www.ufrgs.br/pag/Untitled-3.html Programa de apoio à graduação: língua portuguesa (UFRGS)]
+** [http://www.ise.ncsu.edu/jwilson/files/mathsigns.pdf Padrão ISO 80000-2 para o uso de símbolos matemáticos em trabalhos científicos]
+
+=BibTeX=
+== Informações importantes &#9762; ==
+
+Este texto trata de como usar as entradas BibTEx que estão armazenadas num projeto do Overleaf. O ponto mais importante é que '''você não é o único usuário deste projeto'''; ele é compartilhado. Logo, um protocolo de uso deve ser seguido. Leia com atenção.
+
+* Todos (ou quase todos) os arquivos neste projeto são de '''uso comum''' e tem portanto permissão de escrita para '''todos''';
+* '''Isto significa que podem ser deletados acidentalmente''', muito cuidado ao editar''' &#9760;
+* Se você deletar algo por engano, o overleaf guarda versões antigas ou '''reporte isto imediatamente a mim (Ana)'''.
+
+== Informações MUITO importantes &#9762; &#9762;==
+* '''Jamais edite nada fora do overleaf e depois sobrescreva'''; alguém pode ter a mesma ideia e/ou estar editando enquanto você está com o arquivo sabe-se lá onde;
+* Pra ficar bem claro: edições dos arquivos devem ser feitas prioritariamente no overleaf. Se você quiser fazer uma cópia pra outro local/máquina/diretório (e.g. como back up), ok, mas esta cópia nunca deve ser recolocada no overleaf já que pode ter sofrido modificações por outros usuários.
+
+== Recomendações ==
+* Se for criar novas entradas bibtex em um '''outro ou novo projeto''', estas entradas devem ser movidas, posteriormente para os arquivos AL, MZ, temp ou OURS então, '''nunca adicione nada à sua cópia dos arquivos''' mas sim faça isso em um novo arquivo (chame-o de novas.bib ou extra.bib ou algo assim)
+* Localmente, usar o '''kile''' ou '''emacs''' como editor pois eles geram um template da entrada automaticamente (ou seja pra cada tipo de entrada ele já põe os campos certos);
+* Se usar outro editor, basear-se em uma entrada '''correta'''; 
+* Tomar cuidado com palavras em língua estrangeira ou que tenham acento (português) ou outros caracteres '''não ascii''' padrão; o melhor mesmo é não acentuar nada via teclado mas sim usar os comandos latex do tipo <tt>"acentua\c{c}\~ao"</tt>. Uma tabela com os caracteres latinos e os respectivos comandos para caracteres especiais está disponível no [http://www.ctan.org/tex-archive/info/lshort/english/lshort.pdf The Not So Short Introduction to LaTeX2] pág. 25. Alguns acentos em LaTeX (disponíveis no pacote <tt>babel</tt>):
+<pre>
+\`a   à
+\'a   á
+\^a   â
+\~a   ã
+\"a   ä
+\c c  ç
+</pre>Importante: a notação <tt>\~{a}</tt> também produz a acentuação correspondente, porém, obriga o caractere a ser minúsculo, ou seja, o estilo não irá transformar o caractere para maiúsculo quando for preciso ( "ma\c{c}aneta" vai ficar "MAçANETA").
+
+* Ler algum livro ou manual de BibTeX antes de fazer. Existem vários disponíveis online no [http://www.tug.org TUG];
+* Tentar colocar todas as informações disponíveis para uma dada entrada ('''campos não usados na entrada devem ser deletados''').
+* Atenção com entradas exportadas de repositórios online (e.g, Springer). Infelizmente, estas entradas frequentemente não estão no '''tipo adequado'''. Isto acontece normalmente com artigos de conferências/workshops publicados em séries (e.g., lncs), que são exportados como @inbook, em vez do tipo correto (@article, @inproceedings, @incollection, etc). Portanto, antes de cadastrar uma entrada, '''determine e use''' o tipo adequado para a mesma. Uma relação dos tipos de entrada suportados no BibTex e seus respectivos campos obrigatórios, opcionais e alternativos pode ser encontrada [http://newton.ex.ac.uk/tex/pack/bibtex/btxdoc/node6.html aqui] ou [https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management aqui].
+
+== Como acessar os arquivos .bib ==
+Use sua conta no overleaf. Se a pasta não está compartilhada com você, peça a mim (Ana) para fazê-lo.
+
+Se for usar localmente (i.e., fora do overleaf, o que NÃO é recomendado)
+#Para que o BibTeX tenha o caminho dos arquivos bib quando você for compilar seu documento:
+#:Quem usa '''bash''', adicionar a seguinte linha no arquivo '''~/.bashrc''':
+#:<pre>export BIBINPUTS=~public/bibtex</pre>
+#:Quem usa '''tcsh''', adicionar a seguinte linha no arquivo '''~/.cshrc''':
+#:<pre>setenv BIBINPUTS=~public/bibtex</pre>
+#DICA: Para que o latex encontre os arquivos de estilo (cls, etc) sem precisar ter que replicá-los no diretório de trabalho, use:
+#:Quem usa '''bash''', adicionar a seguinte linha no arquivo '''~/.bashrc''':
+#:<pre>export TEXINPUTS=diretorio/onde/estao/os/estilos</pre>
+#:Quem usa '''tcsh''', adicionar a seguinte linha no arquivo '''~/.cshrc''':
+#:<pre>setenv TEXINPUTS=~=diretorio/onde/estao/os/estilos</pre>
+#No seu documento .tex, inclua:
+#:<pre>\bibliography{stringDefs,AL,MZ,OURS,temp}</pre>
+
+== Como criar uma entrada (publicações do nosso grupo) ==
+* As entradas referentes à publicações do nosso grupo (ou seja, qualquer entrada onde pelo menos um de nós publicou) são armazenadas no arquivo denominado <tt>'''OURS.bib'''</tt>;
+* Na página do grupo existe um aplicativo denominado [http://www.inf.ufrgs.br/maslab/pergamus/pages/p_search.php Pergamus Novo] que gera uma página HTML de forma automática a partir do <tt>'''OURS.bib'''</tt>, permitindo consultas;
+* Seguir os seguintes passos:
+# '''Após adicionar uma ou mais entradas no <tt>OURS.bib</tt>''' (que deve estar de acordo com as instruções em [[#Como criar uma entrada (demais publicações - regra geral)]])  '''é preciso enviar o arquivo <tt>OURS.bib</tt> para o repositório próprio no INF''', para que as alterações sejam visíveis pelo Pergamus. Faça isso através do seguinte comando: <pre>scp -p OURS.bib seuUsuarioNaHtml@html:/home/www/maslab/public_html/pergamus/pubs </pre>
+# É recomendável disponibilizar o arquivo pdf correspondente (e.g., o pdf do seu artigo). Por favor dê preferência a links já existentes na web (e.g. site do publisher); se isto não for possível e se você quiser disponibilizar o arquivo para download, coloque na entrada da referência do <tt>'''OURS.bib'''</tt>, campo <tt>'''URL'''</tt>, o endereço do arquivo na web:<pre>url = {www.inf.ufrgs.br/maslab/pergamus/pubs/seuArquivo.pdf.zip} </pre>
+# Antes de fazer o upload, atribua permissão 664 (evitar permissão de execução): <pre>chmod 664 seuArquivo.pdf.zip </pre>
+# Envie o arquivo, preferencialmente zipado, via SCP (o parâmetro -p conservará as permissões): <pre>scp -p seuArquivo.pdf.zip seuUsuarioNoINF@html:/home/www/maslab/public_html/pergamus/pubs </pre>
+## '''Importante''': este repositório do INF não disponibiliza shell aos usuários, sendo restrito apenas para manipular arquivos. Portanto, é alterar as permissões do arquivo antes do envio via ssh. Uma alternativa é atravé do uso do protocoloco sftp [http://en.wikipedia.org/wiki/SSH_file_transfer_protocol#SFTP_client sftp].
+
+== Como criar uma entrada (demais publicações - regra geral) ==
+*A entrada deve estar no arquivo cuja letra corresponde ao ultimo sobrenome do primeiro autor (ex. <tt>'''Boutillier'''</tt> no arquivo <tt>'''AL.bib'''</tt>, com exceção das entradas da prof. Bazzan, que devem estar diretamente no <tt>'''OURS.bib'''</tt>)
+*A entrada deve seguir os seguintes padrões:
+** Se for apenas um autor: <tt>'''FulanoAno'''</tt>, exemplo <tt>'''Bazzan1995'''</tt>;
+** Se forem exatamente 2 autores: <tt>'''Fulano&SicranoAno'''</tt>, exemplo <tt>'''Bazzan&Dahmen2016'''</tt>;
+** Se forem mais de 2 autores: <tt>'''Fulano+Ano'''</tt>, exemplo <tt>'''Bazzan+2000'''</tt>;
+* Ordenação: as entradas devem ser posicionadas '''em ordem alfabética''', de acordo com os seguintes critérios:
+** Último nome do primeiro autor;
+** Ano da publicação.
+* Não colocar entradas novas no início ou final do arquivo, pois elas correm o risco de nunca mais serem encontradas'''  &#9762;;
+* Não inventar outros padrões. Se estes não servirem para algum caso, discutamos e faremos um novo;
+* Usar '''MAIUSCULAS''' para a primeira letra de cada autor (ex. <tt>'''Bazzan&Dahmen'''</tt> e não <tt>'''bazzan&dahmen'''</tt> ou <tt>'''Bazzan&dahmen'''</tt>);
+* Se houver mais de uma entrada com mesmo rótulo (ex. <tt>'''Bazzan+2000'''</tt>), então é permitido colocar algo que identifique a entrada (ex. <tt>'''Bazzan+2000icmas''''</tt>) e a diferencie da outra (mas somente neste caso);
+* Se o sobrenome contiver acentos ou cedilha, '''não usar estes caracteres na chamada da entrada''', mas apenas na definição do nome/sobrenome em si. Exemplo: <tt>'''Goncalves&Brunnet1998'''</tt> (sem cedilha) na entrada mas <tt>'''Gon\c{c}alves, S. and Brunnet, L.'''</tt> no <tt>'''author'''</tt>;
+
+=== Autores cujos nomes contenham da/de/dos/... ===
+Segundo a bibliotecária do instituto, a forma correta de uma referência deve ser a mais completa possível.
+* Exemplo:
+** <tt> João da Silva </tt>
+* Formas CORRETAS:
+** <tt> Ramos, Gabriel {\relax de} Oliveira </tt>
+** <tt> SILVA, João da </tt> (tudo por extenso)
+** <tt> SILVA, J. da </tt> (nomes abreviados)
+* Forma INCORRETA:
+** <tt> Da SILVA, João </tt> (isto só seria correto caso "da/de" fizesse parte do sobrenome, como em "De Rose").
+* Para que estes nomes fiquem <b>o mais próximo possível da forma correta</b> em citações (ACM, Springer, etc..), o nome dos autores no campo <tt>author</tt> deve ser cadastrado assim:
+** <tt> authors = {Silva, João da and Knuth, Donald}</tt> (isto é, SOBRENOME vírgula NOMES)
+* <b> Observação 1 (só para publicações que usam ABNT e passam pela biblioteca da UFRGS) </b>
+** O formato de dissertações/teses do instituto não funciona corretamente com esta notação <br> <tt> authors = {Silva, João da and Knuth, Donald}</tt>.<br>Para que ele funcione corretamente, adote um dos seguintes passos (preferencialmente o PRIMEIRO)
+*** Compile o bibtex e altere diretamente no <tt>.bbl</tt> (isto é, não mude nada nos bibs);
+*** Altere o .bib para <br><tt>authors = {João da Silva and Donald Knuth}</tt> (isto é, NOMES SOBRENOME),<br> compile o bibtex e dissertação/tese, <b>E DEPOIS DESFAÇA A ALTERAÇÃO DO .BIB PARA QUE O AUTOR APAREÇA CORRETAMENTE EM ARTIGOS</b>.
+* <b> Observação 2 </b>
+** Chaves <b> dentro</b> do campo <tt>authors</tt> só devem ser usadas quando alguém tem nome com hífen ou nomes grudados (vanBlabla) e se deseja manter uma determinada formatação.
+** Exemplos:
+*** <tt> authors = {{vanBlabla} José and Knuth, Donald}</tt> (mantém grudado o <tt>vanBlabla</tt>)
+
+== Como criar uma referência para o criador e data de criação da entrada ==
+* A entrada deve manter referência da pessoa que a inseriu no repositório e da sua data de inserção. Para tanto, o nome seguido da data devem ser inseridos no campo <tt>owner</tt> para manter esta referência (ex. <tt>owner = {Ana   - maio 06}</tt>). Evite colocar todos dígitos do ano para que isto não apareça em um search (por ex. por 2006); evite colocar o sobrenome para facilitar o search posterior. É desejável que este seja o último campo da entrada. As informações armazenadas neste campo são apenas utilizadas como política de controle do repositório para que eventuais problemas sejam reportados a pessoa responsável. Além disso, elas não aparecem nas referências geradas automaticamente pelo bibtex. Um exemplo de utilização é apresentada a seguir.
+<pre>
+@phdthesis{Bazzan1997phd,
+   author = {Bazzan, A. L. C.},
+   title =  {An Evolutionary Game-Theoretic Approach for Coordination of Traffic Signal Agents},
+   school = {University of Karlsruhe},
+   year =   {1997},
+   owner = {Ana - maio 06}
+}
+</pre>
+
+== Testando as entradas ==
+Para testar se todas as entradas estão corretas, o script <tt>'''testebib.sh'''</tt> deve ser executado, ou no próprio overleaf, ou localmente. O procedimento é o seguinte:
+
+<!--* Copie os .bib do diretório compartilhado no overleaf para outro lugar. Este destino será chamado de <bib_dir>.
+* Copie o testebib.sh e o testebib.tex localizados em /home/einstein/public/bibtex para <bib_dir> -->
+* Execute: <pre> ./testebib.sh </pre>
+* Caso haja erro, a saída indicará o arquivo e a entrada com problema. Faça as correções necessárias.
+* Warnings do tipo ''can't use both author and editor fields'' devem ser endereçados. Eles podem ser causados:
+** Pelo uso simultâneo dos campos author e editor em um tipo de entrada onde estes campos são '''alternativos''' (ou author, ou editor, e.g., @inbook)
+** Pelo uso de um '''tipo inadequado''' para a entrada. Verifique se a entrada não deve ser de um tipo que aceita simultaneamente tais campos. Uma relação dos tipos de entrada suportados pelo BibTex e seus campos requeridos, opcionais, e alternativos pode ser encontrada [http://newton.ex.ac.uk/tex/pack/bibtex/btxdoc/node6.html aqui] ou [https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management aqui].
+
+Para testar se todas as entradas estão no PADRÃO correto, o script <tt>'''checkBib.py'''</tt> (disponível [https://github.com/maslab-ufrgs/BibCheck aqui] ou https://github.com/maslab-ufrgs/BibCheck) também deve ser executado. As dependências necessárias são:
+* python3
+* bibtexparser (disponível via pip install bibtexparser)
+Para rodar o script:
+* Execute: <pre> python3 checkBib.py -f [yourBib.bib] </pre>
+** Onde está [yourBib.bib] substituir pelo aquivo bib que será testado, por exemplo: AB.bib.
+* Ao executar o arquivo com -h, essa mensagem deve aparecer:
+<pre>
+optional arguments:
+  -h, --help   show this help message and exit
+  -f FILE      File .bib to be checked
+  -w WARNINGS  Show all warnings messages. 0 = False (only warnings) or 1 = True (all messages). Default is 1 = True
+</pre>
+* Caso haja erro, a saída irá retornar o ID da entrada e qual o possível erro encontrado.
+* Todos os arquivos bib utilizado pelo MASLAB foram testados e a maioria dos erros já foi arrumado, lembre de rodar novamente ao acrescentar uma nova entrada.
+* Caso haja dúvida sobre execução ou erro retornado entre em contato com a Prof. Ana ou com os colegas do MASLAB.
+
+'''>>>IMPORTANTE!<<<'''
+
+Não copie de volta os arquivos para o diretório compartilhado no overleaf. Abra cada arquivo e adicione as correções manualmente para evitar problemas (veja a seção [[#Informações MUITO importantes &#9762; &#9762;]]).
+
+== Exemplos corretos ==
+*Exemplo 1 - 1 autor:
+<pre>
+@incollection{Bazzan1997,
+   author =    {Bazzan, A. L. C.},
+   title =     {Evolution of Coordination as a Metaphor for Learning in Multi-Agent Systems},
+   booktitle = {DAI Meets Machine Learning},
+   publisher = {Springer-Verlag},
+   year =      {1997},
+   editor =    {Weiss, G.},
+   number =    {1221},
+   series =    lnai,
+   pages =     {117--136},
+   address =   {Berlin Heidelberg New York},
+   owner =     {Ana  - maio 06}
+}
+</pre>
+*Notar que na entrada acima, o token lnai não é uma abreviação mas sim uma string definida no arquivo <tt>'''stringsDef.bib'''</tt>; Vocês podem/devem definir outras;
+
+*Exemplo 2 - 1 autor:
+<pre>
+@phdthesis{Bazzan1997phd,
+   author = {Bazzan, A. L. C.},
+   title =  {An Evolutionary Game-Theoretic Approach for Coordination of Traffic Signal Agents},
+   school = {University of Karlsruhe},
+   year =   {1997},
+   owner =  {Ana  - maio 06}
+}
+</pre>
+*Acima o <tt>'''phd'''</tt> foi usado pra diferenciar da entrada anterior;
+
+*Exemplo 3 - 2 autores:
+<pre>
+@inproceedings{Bazzan&Bordini2000,
+   author =    {Bazzan, A. L. C. and R. H. Bordini},
+   title =     {Evolving agents with moral sentiments in an iterated prisoner's dilemma exercise},
+   booktitle = {Game Theoretic and Decision Theoretic Agents},
+   year =      {2000},
+   address =   {Boston},
+   owner =     {Ana  - maio 06}
+}
+</pre>
+
+*Exemplo 4 - 3 ou + autores
+<pre>
+@inproceedings{Bazzan+1998,
+   author =    {Bazzan, A. L. C. and Bordini, R. H. and Campbell, J. A.},
+   title =     {Moral Sentiments in the Iterated Prisoner's Dilemma},
+   booktitle = {Workshop on Agent Theories, Architecture, and Languages (ATAL 98)},
+   year =      {1998},
+   pages =     {335--342},
+   address =   {Paris},
+   month =     {July},
+   owner =     {Ana  - maio 06}
+}
+
+@techreport{Bazzan+1998,
+   author =      {Bazzan, A. L. C. and Lesser, V. R. and Xuan, P.},
+   title =       {Adapting an Organization Design through Domain--Independent Diagnosis},
+   institution = {Univ. of Massachusetts},
+   year =        {1998},
+   number =      {TR-98-014},
+   owner =       {Ana  - maio 06}
+}
+
+@inproceedings{Bazzan+1999ki,
+   author =    {Bazzan, A. L. C. and J. Wahle and F. Kl\"ugl},
+   title =     {Agents in Traffic Modelling - from Reactive to Social Behaviour.},
+   booktitle = {Advances in Artificial Intelligence},
+   OPTpages =  {303--306},
+   year =      {1999},
+   number =    {1701},
+   series =    lnai,
+   address =   {Berlin/Heidelberg},
+   publisher = {Springer},
+   note =      {Also appeared as Proc. of the U.K. Special Interest Group on Multi-Agent Systems (UKMAS), Bristol, UK.},
+   owner =     {Ana  - maio 06}
+}
+</pre>
+
+*Exemplo com acentos:
+<pre>
+@techreport{Oliveira+2003,
+   author =      {Oliveira, D. and Almeida, L. B. and Ferreira, P. R. and Bazzan, A. L. C.},
+   title =       {Estudo de insetos sociais e sua aplica\c c\~ao para organiza\c c~ao de sistemas multiagentes},
+   year =        {2003},
+   institution = {Instituto de Inform\'atica, {UFRGS}},
+   number =      {340},
+   owner =       {Ana  - maio 06}
+}
+
+</pre>
+
+*Para incluir um artigo que saiu em um congresso devem ser escritas as palavras <tt>'''Proceedings of the'''</tt>, ou se em português <tt>'''Anais do'''</tt>. O número da edição do congresso deve ser abreviada (inglês: 1st., 2nd., 3rd.,... em português 1o., 2o.,...). Se os anais do congresso foram publicados dentro de uma coleção (tipo LNAI ou LNCS), então o campo <tt>'''series'''</tt> deve ser preenchido com o nome completo. Exemplo:
+<pre>
+@inproceedings{1oAutor+2005,
+   author =    {1oAutor and 2oAutor and 3oAutor},
+   title =     {Titulo do Artigo},
+   booktitle = {Proceedings of the 1st. Conference on BibTex}, 
+   series =    {Lecture Notes in Computer Science},
+   year =      {2005},
+   pages =     {1--25},
+   number =    {9999},
+   address =   {Cidade da Conferencia}, 
+   publisher = {Cidade da Editora, Nome da Editora},
+   owner =     {Ana  - maio 06}
+}
+</pre>
+
+*Se fosse em português mudaria para:
+<pre>
+   booktitle = {Anais do 1o. Congresso em BibTex}
+</pre>
+
+*A entrada gerada deve ficar assim (no fomato ABNT):
+<pre>
+1OAUTOR; 2OAUTOR; 3OAUTOR. Titulo do Artigo. In: CONFERENCE ON BIBTEX,
+1., 2005, Cidade da Conferencia. Proceedings. . . Cidade da Editora: Nome
+da Editora, 2005. n.9999, p.1.25. (Lecture Notes in Computer Science).
+</pre>
+
+*Trabalho de conclusão de curso deve ser incluído assim:
+<pre>
+@mastersthesis{Andriotti2001,
+   author =  {Andriotti, Gustavo Kuhn},
+   title =   {Implementa\c c\~ao de ve\'iculo tracejador para o simulador do projeto SISCOT},
+   school =  {Instituto de Inform\'atica, UFRGS},
+   year =    {2001},
+   type =    {Trabalho de Diploma\c c\~ao (Bacharelado em Ci\^encia da Computa\c c\~ao)},
+   address = {Porto Alegre},
+   owner =   {Ana  - maio 06}
+}
+</pre>
+
+* Ao fazer algum trabalho que será entregue para a biblioteca, em função das normas ABNT, é preciso fazer um truque para o caso em que o artigo foi publicado fora de uma conferência, mas dentro de uma coleção. O truque é para que o número da coleção fique no lugar certo. Então siga os passos:
+# Faça uma cópia local do Bib necessário;
+# A entrada deve ser do tipo <tt>'''incollection'''</tt>;
+# Colocar o número no campo <tt>'''series'''</tt>;
+# Compile o arquivo usando o Bib local, entregue para a bibliotecaa, e faça a entrada de forma '''correta''' nos Bib's do servidor.
+*Exemplo:
+<pre>
+@incollection{Bazzan1997,
+   author =    {Bazzan, A. L. C.},
+   title =     {Evolution of Coordination as a Metaphor for Learning in Multi-Agent Systems},
+   booktitle = {DAI Meets Machine Learning},
+   publisher = {Springer-Verlag},
+   year =      {1997},
+   editor =    {Weiss, G.},
+   series =    {Lecture Notes in Artificial Intelligence, n. 1221},
+   pages =     {117--136},
+   address =   {Berlin},
+   owner =     {Ana  - maio 06}
+}
+* A entrada gerada fica assim: 
+<pre>
+BAZZAN, A. L. C. Evolution of Coordination as a Metaphor for Learning in Multi.Agent
+Systems. In: WEISS, G. (Ed.). DAI Meets Machine Learning. Berlin: Springer.Verlag,
+1997. p.117.136. (Lecture Notes in Artificial Intelligence, n. 1221).
+</pre>
+
+== Exemplos errados  &#9762; ==
+Exemplos  de como '''não''' fazer uma referência/entrada em BibTeX:
+*Exemplo 1
+<pre>
+@incollection{Bazzan1997,
+   author =    "Bazzan, A. L. C.",
+   title =     "Evolution of Coordination as a Metaphor for Learning in Multi--Agent Systems",
+   booktitle = "DAI Meets Machine Learning",
+   publisher = "Springer--Verlag",
+   year =      "1997",
+   editor =    "Weiss, G.",
+   number =    "1221",
+   series =    LNAI,
+   pages =     "117--136",
+   address =   "Berlin Heidelberg New York",
+   owner =     "Ana Bazzan - maio 06"
+}
+</pre>
+*Esta entrada usa aspas ao invés de { e }. Isto não é necessariamente um problema mas pode vir a ser. Preferir usar chaves como nos exemplos corretos. Além disto, a string não é LNAI mas sim lnai (ver exemplo correto).
+
+
+*Exemplo 2
+<pre> 
+@inproceedings{bazzan1995,
+   author =    {Bazzan, A. L. C.},
+   title =     {A Game-Theoretic Approach to Distributed Control of Traffic Signals},
+   booktitle = {Proc. of the First Int. Conf. on Multi-Agent Systems (ICMAS)},
+   YEAR =      {1995},
+   editor =    {José da Concei\c{c}\~{a}o},
+   volume =    {},
+   number =    {},
+   series =    {},
+   pages =     {666-677},
+   address =   {San Francisco},
+   month =     {},
+   publisher = {},
+   note =      {extended abstract},
+   abstract =  {},
+   keywords =  {},
+   owner =     {Ana Bazzan - maio 06}
+}
+</pre>
+*Essa entrada tem vários problemas:
+**O identificador da entrada está iniciando com letra minúscula;
+**Campos em branco foram deixados o que so aumenta o tamanho do arquivo;
+**Uso incorreto de acentuação ( José da Concei\c{c}\~{a}o ): não utilizar acentos diretamente ( José deveria ser Jos\'e ) e quando precisar acentuar, usar os comandos corretos ( Concei\c{c}\~{a}o deveria ser Concei\c c\~ao );
+**Espacos a mais/linha em branco (penultima linha);
+**Virgulas a mais (linha <tt>keywords</tt>, não colocar vírgula depois do último campo);
+**Abreviações devem ser evitadas;
+**As páginas do campo <tt>pages</tt> devem ser separadas por "--" (dois traços).
+
+== Como criar uma página que liste apenas as publicações de um projeto ==
+* É possível configurar o aplicativo [http://www.inf.ufrgs.br/maslab/pergamus/pages/p_search.php Pergamus Novo] (clique para acessar) para exibir as publicações referentes a um projeto especificamente. Este recurso funciona apenas para a lista inicial, não é possível restringir a pesquisa à essas publicações apenas;
+* Seguir os seguintes passos:
+# Criar um arquivo <tt>'''siglaDoSeuProjeto.cite'''</tt>, contendo as entradas BIB dos artigos relacionados ao projeto separadas por virgula (sem espaço, nova linha, ou coisas do tipo). Por exemplo: <pre>Ferreira+2007,Ferreira+2007ccmms</pre>. Este arquivo ficará em um diretório específico na Html (veja próximo passo).
+# Atribua permissão 664 (evitar permissão de execução) antes de fazer o upload: <pre> chmod 664 seuArquivo.pdf.zip </pre>
+# Envie o arquivo via SCP para a Html (o parâmetro -p conservará as permissões): <pre>scp -p siglaDoSeuProjeto.cite seuUsuarioNaHtml@html:/home/www/maslab/public_html/pergamus/pubs </pre>
+## Importante: o servidor Html não disponibiliza shell aos usuários, sendo restrito apenas para manipular arquivos. Portanto, não será possível alterar as permissões do arquivo via ssh. Se você não enviou com a permissão 644, poderá logar e alterar as permissões usando o sftp (poderá enviar o arquivo através dele também) ou execute o passo 2 e refaça o passo 3. 
+# Por fim, é preciso fazer o link na página do seu projeto para o [http://www.inf.ufrgs.br/maslab/pergamus/pages/p_search.php Pergamus Novo] (preferencialmente denomine o link '''Publicações''' e utilize link relativo ao invés do link absoluto) fazendo a seguinte referência: <pre>http://www.inf.ufrgs.br/maslab/pergamus/pages/p_search.php?project=siglaDoSeuProjeto</pre>
+
+=Latex=
+
+==Como gerar um PDF com 'embedded fonts'?==
+*Muitas conferências requerem a submissão de arquivo PDF com todas as fontes embutidas (embedded fonts) para a versão camera ready. Para gerar um PDF com embedded fonts em Latex, siga as instruções abaixo (retiradas do site [http://www.ppgia.pucpr.br/~maziero/doku.php/software:software_tips_and_tricks Software tips and tricks] do prof. Carlos A. Maziero):
+
+#Compilar o arquivo .tex: 
+#:<pre> latex myfile.tex</pre>
+#Converter o arquivo .dvi para PostScript:
+#:*Para gerar um documento no formato A4: 
+#:<pre> dvips -Ppdf -G0 -tA4 myfile.dvi </pre>
+#:*Para gerar um documento no formato letter:
+#:<pre> dvips -Ppdf -G0 -tletter myfile.dvi</pre>
+#Converter o arquivo PostScript em PDF:
+#:*Para gerar um documento no formato A4:
+#:<pre> ps2pdfwr -dCompatibilityLevel=1.4 -dMAxSubsetPct=100 -dSubsetFonts=true -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sPAPERSIZE=a4 myfile.ps </pre>
+#:*Para gerar um documento no formato letter:
+#:<pre> ps2pdfwr -dCompatibilityLevel=1.4 -dMAxSubsetPct=100 -dSubsetFonts=true -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -sPAPERSIZE=letter myfile.ps </pre> 
+#O PDF resultante pode ser, ainda, otimizado:
+#:<pre> pdfopt myfile.pdf myfile.pdf.tmp </pre>
+#:<pre> mv myfile.pdf.tmp myfile.pdf </pre>
+
+==Como verificar se meu PDF possui 'embedded fonts'?==
+#:No terminal, execute os seguintes comandos:
+#:<pre> pdfinfo  myfile.pdf </pre>
+#:<pre> pdffonts myfile.pdf </pre>
+
+=Como acessar os fontes do projeto Itsumo?=
+
+Este software não é mais mantido no Maslab.
