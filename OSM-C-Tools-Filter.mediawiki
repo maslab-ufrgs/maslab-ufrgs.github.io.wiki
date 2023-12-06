@@ -1,0 +1,23 @@
+Desenvolvido em linguagem C e mantido por Markus Weber.<br />
+É uma alternativa ao [https://wiki.inf.ufrgs.br/Filtro_OSM filtro OSM], desenvolvido pelo MASLAB, por sua eficiência em filtrar grandes redes consumindo pouco tempo. <br />
+Recebe como entrada um arquivo de mapa com extensão ''.osm''. Remove e/ou mantém vias, nodos e relações desejados. <br />Porém, NÃO possui a capacidade de remover geometria. 
+Se necessário remover a geometria de mapas, usar o [https://wiki.inf.ufrgs.br/Filtro_OSM nosso filtro] para fazê-lo.<br />
+
+
+=Tutorial=
+
+* Baixar o arquivo compactado e extrair o código fonte. Link: http://manpages.ubuntu.com/manpages.gz/trusty/man1/osmfilter.1.gz
+* Compilar o código. Exemplo (usando o compilador GCC):
+<pre>$ gcc -o osmfilter osmfilter.c</pre>
+* Executar o código, via terminal, passando como argumento os filtros que deseja aplicar no mapa desejado. Exemplos:
+<pre>$ ./osmfilter map2.osm --keep="highway=primary or highway=trunk" -o=mapaDeSaida.osm</pre>
+<small>   Mantém todas as vias cujas categorias sejam ''primary'' ou ''trunk'', salvando as modificações no arquivo ''mapaDeSaida.osm''.</small>
+<pre>$ ./osmfilter map2.osm --keep="highway=primary and lanes=2"</pre>
+<small>Mantém todas as vias de categoria ''primary'' e que possuam duas faixas, salvando no arquivo de entrada.<br /></small>
+
+
+<h2>Observações:</h2>
+* Se não houver o parâmetro "-o=", ao final do comando, seguido do nome do arquivo de saída, as alterações serão feitas no arquivo de entrada
+* Pode-se aplicar filtros complexos combinando operadores lógicos ''and'' e ''or'', lembrando que ''and'' precede sobre ''or''. Caso seja necessário alterar a ordem de precedência deve-se usar parênteses entre espaços em branco. Exemplos:
+<pre>$ ./osmfilter map2.osm --keep=" ( highway=primary or highway=motorway or highway=trunk ) and lanes=2" -o=mapaDeSaida.osm</pre>
+*Mais detalhes sobre o uso do filtro podem ser encontrados [http://manpages.ubuntu.com/manpages/trusty/man1/osmfilter.1.html aqui]
