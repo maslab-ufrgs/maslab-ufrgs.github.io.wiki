@@ -228,3 +228,28 @@ ou
 
 python sumoplot.py -n <net file path> -eh <edgeId1 edgeId3>
 </pre>
+
+
+=== Tamanho do engarrafamento ===
+Corresponde a captação de informações referentes aos veículos que trafegam sobre as arestas, uma análise a nível macroscópica onde são contabilizados à cada iteração da simulação o comprimento do engarrafamento dos veículos que estão na aresta.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-length <edgeId1 edgeId3>
+
+ou
+
+python sumoplot.py -n <net file path> -el <edgeId1 edgeId3>
+</pre>
+
+=== Ocupação da aresta ===
+Corresponde à porcentagem de ocupação de veículos em determinada aresta, levando em consideração o tamanho da mesma.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-occupation <edgeId1 edgeId3>
+
+ou
+
+python sumoplot.py -n <net file path> -eo <edgeId1 edgeId3>
+</pre>
