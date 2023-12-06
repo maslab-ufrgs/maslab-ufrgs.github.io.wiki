@@ -369,3 +369,55 @@ python sumoplot.py --net <net file path> \
     --vehicle-time <vehicleId7 vehicleId15>
 </pre>
 
+
+== Semáforos ==
+Semáforos, ou sinaleiras, são controladores de tráfego veicular incluídos nas junções de vias de trânsito. Através deles é possível analisar questões relacionadas às mudanças no fluxo, sobrecargas em determinadas regiões, etc.
+
+Um exemplo de chamada com alguns dos parâmetros é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --tls-halting <tlsId1 tlsId3>
+
+ou
+
+python sumoplot.py -n <net file path> -tlh <tlsId1 tlsId3>
+</pre>
+
+;Onde : '''<net file path>''' é o arquivo com a rede a ser simulada;
+: '''--tls-halting''' é uma categoria possível de parâmetros e que está explicado logo abaixo;
+: '''<tlsId1 tlsId3>''' é uma lista de identificadores dos semáforos que se deseja obter informações. Essa lista pode ser vazia, e nesse caso todos os semáforos da rede serão avaliados.
+
+Abaixo cada parâmetro de configuração dos semáforos é explicado.
+
+==== Plano semafórico ====
+Um plano semafórico consiste em um conjunto de regras de mudança dos sinais de um semáforo, alterando o comportamento do trânsito em determinadas vias. Basicamente é definido por 3 espaços de tempo, com cores indicativas próprias, onde os veículos devem: se mover livremente (cor verde); ter atenção e reduzir sua marcha pois logo haverá uma parada (cor amarela); parar (cor vermelha). Essa alternância permite aos veículos moverem-se nas diferentes direções das vias reduzindo a ocorrência de acidentes.
+
+=== Veículos engarrafados ===
+Corresponde a captação de informações referentes aos veículos que ficaram parados durante a mudança de fase do semáforo (de vermelho para verde), uma análise a nível macroscópico onde são contabilizados, à cada iteração da simulação, o número de veículos que ficaram de alguma forma engarrafados (impedidos de se mover ou com velocidade inferior a 0.1 m/s) em cada uma das vias controladas pelo semáforo.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --tls-halting <tlsId1 tlsId3>
+
+ou
+
+python sumoplot.py -n <net file path> -tlh <tlsId1 tlsId3>
+</pre>
+
+=== Completa ===
+Corresponde a união de todas as chamadas anteriores para a categoria dos semáforos.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --tls-all  <tlsId7 tlsId15>
+
+ou
+
+python sumoplot.py -n <net file path> -tla  <tlsId7 tlsId15>
+</pre>
+
+O qual é convertido internamente para a seguinte chamada:
+<pre>
+python sumoplot.py --net <net file path> \
+    --tls-halting <tlsId7 tlsId15>
+</pre>
+
