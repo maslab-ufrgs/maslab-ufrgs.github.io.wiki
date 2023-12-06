@@ -1,0 +1,53 @@
+Durante a execução dos projetos do Maslab e do desenvolvimento dos trabalhos dos alunos de foram desenvolvidas ferramentas de tipos variados que estão registradas nesta página. O código destas ferramentas está disponível na página [https://github.com/maslab-ufrgs github] do maslab. Essas ferramentas incluem softwares, scripts, implementação de algoritmos etc.
+
+== Redes de transporte ==
+
+O repositório [https://github.com/maslab-ufrgs/transportation_networks transportation_networks] apresenta
+redes de transporte para simulação de tráfego e para o problema da alocação de tráfego. Essas redes estão
+descritas em uma sintaxe flexível definida pelo MASLAB-UFRGS.
+
+== Ferramentas relacionadas ao ''Traffic Assignment Problem (TAP)'' ==
+
+# Cálculo do ''User Equilibrium (UE)'' pelo método MSA (method of successive averages) [https://github.com/maslab-ufrgs/MSA Python implementation of the MSA] for traffic assignment.
+# Cálculo do ''System Optimum (SO)'' [https://github.com/maslab-ufrgs/system_optimum_solver system_optimum_solver] Python implementation, using the Cplex Api, to calculate the System Optimum value of a given network. Network's cost functions must be linear. Para utilizar o cplex da IBM, seguir o passo a passo para obter a licença e baixar o produto: 
+#*    https://www.ibm.com/products/ilog-cplex-optimization-studio (não é necessário pegar a licença de estudante, pode ser a versão comunitária gratuita; porém esta tem duração limitada e provavelmente nem todas as features são disponibilizadas) 
+#*    Pulsar o botão "Try Free edition"
+#*    Fazer o cadastro
+#*    Baixar o arquivo IBM ILOG CPLEX Optimization Studio Free Edition V12.9 for Linux x86-64 Multilingual (caso seja linux) ou a mais atual;
+#*    o instalador é amigável, vai te guiar pelo console
+#*    depois de instalado, entre no diretório {CPLEX}/python
+#*    execute com a devida permissão o python setup.py install  como indica o link https://www.ibm.com/support/knowledgecenter/SSSA5P_12.7.0/ilog.odms.cplex.help/CPLEX/GettingStarted/topics/set_up/Python_setup.html 
+#*    também o docplex, uma das dependências; caso não instale, pode baixar pelo pip:
+https://pypi.org/project/docplex/
+
+# Cálculo do ''System Optimum'' via cvxopt (solicitar código para Profa Ana Bazzan)
+# Cálculo ''System Optimum (SO)'' e ''User Equilibrium'' baseado em GA e QL conforme o artigo [https://www.sciencedirect.com/science/article/pii/S0952197618302549 Aligning individual and collective welfare in complex socio-technical systems by combining metaheuristics and reinforcement learning]. Acesso do código  [https://github.com/maslab-ufrgs/TAP_GA_QL TAP_GA_QL aqui] 
+# Ferramentas auxiliares para TAP
+#* KSP [https://wiki.inf.ufrgs.br/K_Shortest_Loopless_Paths KSP]|[https://github.com/maslab-ufrgs/ksp repositório] A Python implementation of the K Shortest Loopless Paths (KSP) algorithm
+#* Coupling [https://github.com/maslab-ufrgs/route_coupling route_coupling] Calcula a medida de acoplamento entre rotas, conforme proposta em [https://pdfs.semanticscholar.org/d2f1/eb057384471ff1b4938129097c2f5b9e8c3b.pdf Stefanello et al] e estendida [http://wesaac.c3.furg.br/ neste artigo] (ver pag. 11).
+#* Perturbações de redes [https://github.com/maslab-ufrgs/NDS Network Disturbance System] Network Disturbance System is a software that disturbs a traffic network (graph) by removing 1 random edge and inserting another with the same attributes but with different start and end nodes.
+
+== Ferramentas relacionadas ao simulador de tráfego SUMO ==
+
+# [https://wiki.inf.ufrgs.br/Sumoplot Sumoplot]|[https://wiki.inf.ufrgs.br/Sumoplot repositório]: armazena estatísticas da simulação e as registra em arquivos .csv
+# [https://wiki.inf.ufrgs.br/TraCI_Hub TraCI Hub]|[https://github.com/maslab-ufrgs/traci-hub repositório] - permite que vários clientes TraCI se conectem a um servidor TraCI
+# [https://wiki.inf.ufrgs.br/Filtro_OSM OSM Filter]|[https://github.com/maslab-ufrgs/osm-filter repositório] - remove geometria e links da rede de tráfego de acordo com o tipo
+# [https://wiki.inf.ufrgs.br/OSM_C_Tools_Filter OSM C Tools Filter] - opção mais rápida para filtrar mapas. Não remove geometria
+# [https://wiki.inf.ufrgs.br/Controle_de_ve%C3%ADculos_para_o_SUMO Controle de veículos para o SUMO]|[https://github.com/maslab-ufrgs/vehcontrol repositório] Provides several methods for controlling vehicles
+# [https://wiki.inf.ufrgs.br/Controle_Semaf%C3%B3rico_para_o_SUMO Controle Semafórico para o SUMO]|[https://github.com/maslab-ufrgs/tlcontrol repositório] Provides several methods for traffic light control
+# [https://wiki.inf.ufrgs.br/Scripts_simples_para_o_SUMO Scripts simples para o SUMO]|[https://github.com/maslab-ufrgs/scripts-sumo repositório]
+#* Netcapacity: calcula o comprimento total e a quantidade de veículos de uma rede de tráfego
+#* summary2cvs: converte o summary-output do SUMO de .xml para .csv 
+#* ID2names: troca o ID das edges de uma rede para os nomes atribuídos.
+#* countlinkusers: conta o numero de veiculos que usou cada edge da simulacao
+# [https://wiki.inf.ufrgs.br/Road_pricing Road pricing]|[https://github.com/maslab-ufrgs/road-pricing repositório] O projeto Road pricing contém scripts para realização de experimentos de tarifação viária e também de análise dos resultados do experimento.
+# [https://wiki.inf.ufrgs.br/Comunica%C3%A7%C3%A3o_V2V Comunicação V2V]
+#* [https://wiki.inf.ufrgs.br/IVC_Project IVC Project]|[https://github.com/maslab-ufrgs/ivc repositório]: para a execução de experimentos de comunicação inter-veicular (IVC)
+#* [https://wiki.inf.ufrgs.br/Vehicle_Typer Vehicle Typer]: classifica os veículos para os experimentos de IVC
+#  [https://wiki.inf.ufrgs.br/NetPopulate Net-populate]|[https://github.com/maslab-ufrgs/net-populate repositório]: diversos scripts para geração de carga em redes viárias.
+#* [https://wiki.inf.ufrgs.br/DemandKeeper DemandKeeper]: mantém a rede de tráfego ocupada re-roteando os veículos que terminam suas viagens
+#* [https://wiki.inf.ufrgs.br/LoadKeeper LoadKeeper]: mantém a carga na rede constante inserindo um novo veículo quando outro sai da rede.
+#* [https://wiki.inf.ufrgs.br/ODKeeper ODKeeper]: igual ao [[LoadKeeper]], mas usa matriz OD para selecionar origens e destinos dos motoristas.
+#* [https://wiki.inf.ufrgs.br/ODLoader ODLoader]: insere veículos na rede viária até atingir a carga desejada (pares OD selecionados via matriz OD). 
+#* [https://wiki.inf.ufrgs.br/VehicleEmitter VehicleEmitter]: emite veículos pela rede de tráfego em intervalos de tempo constantes
+#  [https://wiki.inf.ufrgs.br/SUMO-mockup sumo-mockup]|[https://github.com/maslab-ufrgs/sumo-mockup repositório] Mockup significa modelo ou maquete. O sumo-mockup provê funcionalidade básica de um cliente TraCI (como o forecido com o SUMO) e da sumolib (que permite leitura de redes viárias): simula a funcionalidade básica de um cliente TraCI e de classes de sumolib.net para testes de unidade.
