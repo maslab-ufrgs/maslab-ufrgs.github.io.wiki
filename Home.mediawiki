@@ -26,7 +26,6 @@ por favor acesse o sistema [http://www.inf.ufrgs.br/maslab/pergamus/pages/p_sear
 == Simuladores de Tráfego ==
 
 * [[SUMO]] - Links, dicas gerais, instruções de instalação.
-* [[MATSIM]] - Notas sobre a ferramenta.
 <!--* [[ITSUMO]] (desenvolvido no Maslab)
 * [[ITSUMO_MATSim]]  - Como funcionar com a ferramenta integrada. -->
 
