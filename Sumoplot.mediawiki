@@ -215,3 +215,16 @@ ou
 
 python sumoplot.py -n <net file path> -es <edgeId1 edgeId3>
 </pre>
+
+
+=== Veículos engarrafados ===
+Corresponde a captação de informações referentes aos veículos que trafegam sobre as arestas, uma análise a nível macroscópico onde são contabilizados à cada iteração da simulação o número de veículos que ficaram de alguma forma engarrafados (impedidos de se mover ou com velocidade inferior a 0.1 m/s) na aresta.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-halting <edgeId1 edgeId3>
+
+ou
+
+python sumoplot.py -n <net file path> -eh <edgeId1 edgeId3>
+</pre>
