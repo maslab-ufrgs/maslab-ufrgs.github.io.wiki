@@ -29,25 +29,4 @@ https://pypi.org/project/docplex/
 
 == Ferramentas relacionadas ao simulador de tráfego SUMO ==
 
-# [https://wiki.inf.ufrgs.br/Sumoplot Sumoplot]|[https://wiki.inf.ufrgs.br/Sumoplot repositório]: armazena estatísticas da simulação e as registra em arquivos .csv
-# [https://wiki.inf.ufrgs.br/TraCI_Hub TraCI Hub]|[https://github.com/maslab-ufrgs/traci-hub repositório] - permite que vários clientes TraCI se conectem a um servidor TraCI
-# [https://wiki.inf.ufrgs.br/Filtro_OSM OSM Filter]|[https://github.com/maslab-ufrgs/osm-filter repositório] - remove geometria e links da rede de tráfego de acordo com o tipo
-# [https://wiki.inf.ufrgs.br/OSM_C_Tools_Filter OSM C Tools Filter] - opção mais rápida para filtrar mapas. Não remove geometria
-# [https://wiki.inf.ufrgs.br/Controle_de_ve%C3%ADculos_para_o_SUMO Controle de veículos para o SUMO]|[https://github.com/maslab-ufrgs/vehcontrol repositório] Provides several methods for controlling vehicles
-# [https://wiki.inf.ufrgs.br/Controle_Semaf%C3%B3rico_para_o_SUMO Controle Semafórico para o SUMO]|[https://github.com/maslab-ufrgs/tlcontrol repositório] Provides several methods for traffic light control
-# [https://wiki.inf.ufrgs.br/Scripts_simples_para_o_SUMO Scripts simples para o SUMO]|[https://github.com/maslab-ufrgs/scripts-sumo repositório]
-#* Netcapacity: calcula o comprimento total e a quantidade de veículos de uma rede de tráfego
-#* summary2cvs: converte o summary-output do SUMO de .xml para .csv 
-#* ID2names: troca o ID das edges de uma rede para os nomes atribuídos.
-#* countlinkusers: conta o numero de veiculos que usou cada edge da simulacao
-# [https://wiki.inf.ufrgs.br/Road_pricing Road pricing]|[https://github.com/maslab-ufrgs/road-pricing repositório] O projeto Road pricing contém scripts para realização de experimentos de tarifação viária e também de análise dos resultados do experimento.
-# [https://wiki.inf.ufrgs.br/Comunica%C3%A7%C3%A3o_V2V Comunicação V2V]
-#* [https://wiki.inf.ufrgs.br/IVC_Project IVC Project]|[https://github.com/maslab-ufrgs/ivc repositório]: para a execução de experimentos de comunicação inter-veicular (IVC)
-#* [https://wiki.inf.ufrgs.br/Vehicle_Typer Vehicle Typer]: classifica os veículos para os experimentos de IVC
-#  [https://wiki.inf.ufrgs.br/NetPopulate Net-populate]|[https://github.com/maslab-ufrgs/net-populate repositório]: diversos scripts para geração de carga em redes viárias.
-#* [https://wiki.inf.ufrgs.br/DemandKeeper DemandKeeper]: mantém a rede de tráfego ocupada re-roteando os veículos que terminam suas viagens
-#* [https://wiki.inf.ufrgs.br/LoadKeeper LoadKeeper]: mantém a carga na rede constante inserindo um novo veículo quando outro sai da rede.
-#* [https://wiki.inf.ufrgs.br/ODKeeper ODKeeper]: igual ao [[LoadKeeper]], mas usa matriz OD para selecionar origens e destinos dos motoristas.
-#* [https://wiki.inf.ufrgs.br/ODLoader ODLoader]: insere veículos na rede viária até atingir a carga desejada (pares OD selecionados via matriz OD). 
-#* [https://wiki.inf.ufrgs.br/VehicleEmitter VehicleEmitter]: emite veículos pela rede de tráfego em intervalos de tempo constantes
-#  [https://wiki.inf.ufrgs.br/SUMO-mockup sumo-mockup]|[https://github.com/maslab-ufrgs/sumo-mockup repositório] Mockup significa modelo ou maquete. O sumo-mockup provê funcionalidade básica de um cliente TraCI (como o forecido com o SUMO) e da sumolib (que permite leitura de redes viárias): simula a funcionalidade básica de um cliente TraCI e de classes de sumolib.net para testes de unidade.
+Descrição [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/SUMO aqui]
