@@ -67,3 +67,18 @@ python sumoplot.py -n <net file path> -ea -sl <number> -ss <number> -se <number>
 </pre>
 '''Observação:''' Não esqueça de levar em conta o intervalo dos limites, em casos de intervalos errados o programa irá executar com sua configuração padrão.
 
+
+
+Abaixo cada parâmetro de configuração é explicado.
+
+=== Passo limite máximo ===
+É um valor inteiro maior que zero, por padrão o programa utiliza 10000. Assim extrairá dados da simulação por dez mil iterações, mesmo que ele não sofra modificações, mas esteja rodando.
+
+Sua chamada é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-all --step-limit <number>
+
+ou
+
+python sumoplot.py -n <net file path> -ea -sl <number>
+</pre>
