@@ -347,3 +347,25 @@ ou
 python sumoplot.py -n <net file path> -vr <vehicleId1 vehicleId2>
 </pre>
 
+
+=== Completa ===
+Corresponde a união de todas as chamadas anteriores para a categoria dos veículos.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --vehicle-all  <vehicleId7 vehicleId15>
+
+ou
+
+python sumoplot.py -n <net file path> -va  <vehicleId7 vehicleId15>
+</pre>
+
+O qual é convertido internamente para a seguinte chamada:
+<pre>
+python sumoplot.py --net <net file path> \
+    --vehicle-speed <vehicleId7 vehicleId15> \
+    --vehicle-route <vehicleId7 vehicleId15> \
+    --vehicle-distance <vehicleId7 vehicleId15> \
+    --vehicle-time <vehicleId7 vehicleId15>
+</pre>
+
