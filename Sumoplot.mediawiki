@@ -387,8 +387,3 @@ python sumoplot.py -n <net file path> -tlh <tlsId1 tlsId3>
 : '''<tlsId1 tlsId3>''' é uma lista de identificadores dos semáforos que se deseja obter informações. Essa lista pode ser vazia, e nesse caso todos os semáforos da rede serão avaliados.
 
 Abaixo cada parâmetro de configuração dos semáforos é explicado.
-
-==== Plano semafórico ====
-Um plano semafórico consiste em um conjunto de regras de mudança dos sinais de um semáforo, alterando o comportamento do trânsito em determinadas vias. Basicamente é definido por 3 espaços de tempo, com cores indicativas próprias, onde os veículos devem: se mover livremente (cor verde); ter atenção e reduzir sua marcha pois logo haverá uma parada (cor amarela); parar (cor vermelha). Essa alternância permite aos veículos moverem-se nas diferentes direções das vias reduzindo a ocorrência de acidentes.
-
-
