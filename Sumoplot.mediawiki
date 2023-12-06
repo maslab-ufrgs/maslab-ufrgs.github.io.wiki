@@ -171,3 +171,21 @@ python sumoplot.py --net <net file path> \
     --vehicle-speed --vehicle-route --vehicle-distance --vehicle-time \
     --tls-halting
 </pre>
+
+
+== Arestas (ruas, avenidas, etc.) ==
+Arestas são as conexões entre os diversos nós em uma rede de tráfego. Através delas é possível avaliar o comportamento do fluxo de veículos na rede e obter informações úteis.
+
+Um exemplo de chamada com alguns dos parâmetros é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-halting <edgeId1 edgeId3> --edge-vehicle <edgeId4 edgeId2 edgeId6>
+
+ou
+
+python sumoplot.py -n <net file path> -eh <edgeId1 edgeId3> -ev <edgeId4 edgeId2 edgeId6>
+</pre>
+
+;Onde : '''<net file path>''' é o arquivo com a rede a ser simulada;
+: '''--edge-halting''' e '''--edge-vehicle''' são categorias possíveis de parâmetros e que estão explicados logo abaixo;
+: '''<edgeId1 edgeId3>''' e '''<edgeId4 edgeId2 edgeId6>''' são listas independentes de identificadores das arestas que se deseja obter informações. Essa lista pode ser vazia, e nesse caso todas as arestas da rede serão avaliadas.
+
