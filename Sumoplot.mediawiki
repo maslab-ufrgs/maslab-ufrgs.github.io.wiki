@@ -24,3 +24,15 @@ python sumoplot.py -n <net file path> -ev <edgeId1 edgeId2 edgeId3>
 ; Onde : '''<net file path>''' é o arquivo com a rede a ser simulada;
 : '''<edgeId1 edgeId2 edgeId3>''' é uma lista de identificadores das arestas que se deseja obter informações. Essa lista pode ser vazia, e nesse caso todas as arestas da rede serão avaliadas.
 
+
+
+Para uma extração completa da simulação, incluíndo todas as categorias disponíveis, utilize o comando abaixo:
+<pre>
+python sumoplot.py --net <net file path> --full
+
+ou
+
+python sumoplot.py -n <net file path> -f
+</pre>
+'''Observação:''' Tome cuidade ao utilizar esse comando sem limitar o número de iterações em uma rede muito grande.
+
