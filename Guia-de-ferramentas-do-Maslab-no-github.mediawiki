@@ -23,7 +23,7 @@ https://pypi.org/project/docplex/
 # Cálculo do ''System Optimum'' via cvxopt (solicitar código para Profa Ana Bazzan)
 # Cálculo ''System Optimum (SO)'' e ''User Equilibrium'' baseado em GA e QL conforme o artigo [https://www.sciencedirect.com/science/article/pii/S0952197618302549 Aligning individual and collective welfare in complex socio-technical systems by combining metaheuristics and reinforcement learning]. Acesso do código  [https://github.com/maslab-ufrgs/TAP_GA_QL TAP_GA_QL aqui] 
 # Ferramentas auxiliares para TAP
-#* KSP [https://wiki.inf.ufrgs.br/K_Shortest_Loopless_Paths KSP]|[https://github.com/maslab-ufrgs/ksp repositório] A Python implementation of the K Shortest Loopless Paths (KSP) algorithm
+#* KSP [https://github.com/maslab-ufrgs/ksp repositório] A Python implementation of the K Shortest Loopless Paths (KSP) algorithm
 #* Coupling [https://github.com/maslab-ufrgs/route_coupling route_coupling] Calcula a medida de acoplamento entre rotas, conforme proposta em [https://pdfs.semanticscholar.org/d2f1/eb057384471ff1b4938129097c2f5b9e8c3b.pdf Stefanello et al] e estendida [http://wesaac.c3.furg.br/ neste artigo] (ver pag. 11).
 #* Perturbações de redes [https://github.com/maslab-ufrgs/NDS Network Disturbance System] Network Disturbance System is a software that disturbs a traffic network (graph) by removing 1 random edge and inserting another with the same attributes but with different start and end nodes.
 
