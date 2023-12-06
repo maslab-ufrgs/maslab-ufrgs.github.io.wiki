@@ -294,3 +294,29 @@ python sumoplot.py -n <net file path> -vs <vehicleId1 vehicleId2> -vt <vehicleId
 : '''--vehicle-speed''' e '''--vehicle-time''' são categorias possíveis de parâmetros e que estão explicados logo abaixo;
 : '''<vehicleId1 vehicleId2>''' e '''<vehicleId9>''' são listas independentes de identificadores dos veículos que se deseja obter informações. Essa lista pode ser vazia, e nesse caso todos os veículos incluídos na rede serão avaliados.
 
+
+Abaixo cada parâmetro de configuração dos veículos é explicado.
+
+=== Velocidade média ===
+Corresponde a captação de informações referentes aos veículos que trafegam sobre as arestas, uma análise a nível microscópico onde é calculada com base na distância percorrida, e no tempo de viagem do veículo, sua velocidade média.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --vehicle-speed <vehicleId1 vehicleId2>
+
+ou
+
+python sumoplot.py -n <net file path> -vs <vehicleId1 vehicleId2>
+</pre>
+
+=== Distância percorrida ===
+Corresponde a captação de informações referentes aos veículos que trafegam sobre as arestas, uma análise a nível microscópico onde é captada a distância percorrida pelo veículo durante a sua viagem. Essa informação muda quando uma rota é alterada, ou quando a simulação termina antes do veículo chegar a seu destino.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --vehicle-distance <vehicleId1 vehicleId2>
+
+ou
+
+python sumoplot.py -n <net file path> -vd <vehicleId1 vehicleId2>
+</pre>
