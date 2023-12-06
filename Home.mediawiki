@@ -64,7 +64,7 @@ saber sobre o Maslab.
 '''Escrita Científica (relatórios, monografias, etc.) e Documentos LaTeX'''
 
 * LaTeX é o que preferimos usar para redigir textos.
-* Para se familiarizar com escrita científica, acesse [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Como_escrever_documentos_t.C3.A9cnicos_e_cient.C3.ADficos.3F Como escrever documentos técnicos e científicos]
+* Para se familiarizar com escrita científica, acesse [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#user-content-Como_escrever_documentos_tcnicos_e_cientficos Como escrever documentos técnicos e científicos]
 * Os trabalhos produzidos no âmbito do Instituto de Informática devem ser formatados de acordo com a natureza dos documentos. Use as seguintes [https://github.com/schnorr/infufrgs classes LaTeX] para tanto.
 * Citações bibliográficas em formato [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Banco_de_BibTeX_no_Dropbox bibtex são armazenadas no Overleaf] (atenção, esta política mudou em '''fevereiro de 2021''') mas o acesso é restrito e deve ser solicitado. Leia com atenção a [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#BibTeX seção] correspondente na FAQ sobre o uso das referências.
 * É comum utilizarmos no Maslab o serviço virtual [https://www.overleaf.com/ overleaf] para o compartilhamento dos documentos em LaTeX.
