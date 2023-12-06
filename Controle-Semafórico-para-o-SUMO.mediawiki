@@ -1,0 +1,50 @@
+Para o controle de veículos no SUMO, pode-se usar o TraCI, preferencialmente sua API para python. De modo a facilitar o trabalho, há algumas classes representando semáforos e lanes, facilitando a coleta de informações sobre eles. Essa biblioteca e as aplicações de controle de semáforos estão disponíveis no GitHub através do seguinte endereço:
+<pre>https://github.com/maslab-ufrgs/tlcontrol</pre>
+
+As aplicações já feitas podem ser usadas como base para as próximas. Algumas de suas classes, por exemplo, talvez possam ser reutilizadas. Para isso, recomenda-se que uma boa documentação delas seja mantida nas próprias docstrings do python, cuja atualização é mais fácil de fazer e difícil de esquecer, além de haver várias ferramentas que facilitam a navegação por elas (help(), pydoc).
+
+=Classes de Uso Geral=
+A comunicação com o SUMO se dá pelo módulo traci, disponível no diretório tools/traci
+
+Há também três classes de utilidade geral: Phase, Program e Lane. Abaixo há
+uma descrição básica de suas funcionalidades, e mais informações podem ser
+obtidas nas docstrings.
+
+A classe Phase é subclasse de traci.trafficlights.Phase, e contém informações sobre uma
+configuração de sinais vermelhos/amarelos/verdes em um instante. Também
+facilita o agrupamento de lanes de acordo com as fases em que têm sinal verde.
+
+A classe Program é subclasse de traci.trafficlights.Logic, e contém informações sobre uma
+sequência de fases que define o programa de um semáforo, além das lanes controladas. Essa
+classe, junto com Phase, pode ser usada diretamente com as funções do módulo traci (e.g.
+para modificar o programa de um semáforo).
+
+A classe Lane é independente das anteriores, e serve basicamente para obter e acumular
+informações sobre as lanes, como sua velocidade média, ocupação e número de veículos parando.
+
+=Aplicações de controle=
+
+==Agente qlearning==
+
+Foi implementado o controle semafórico por agente q-learning,
+cujos arquivos são o módulo tlcontrol/qlearning.py e o programa
+tlcontrol/tlcontrol-qlearning.py. Para mais informações sobre
+a modelagem e parâmetros, rodar o programa com a flag '--help':
+
+   ./tlcontrol-qlearning.py --help
+
+==Agente guloso==
+
+Foi elaborado um script que controla os semáforos de forma gulosa. O principal objetivo deste script é o gerenciamento mais eficiente dos semáforos priorizando as vias com mais ocupação.
+A prioridade por ocupação reflete num aumento da duração da fase mais ocupada. Tal fase deve ter as vias com muito tráfico em sinal verde, para assim dar vazão onde realmente precisa. Quanto mais ocupada as vias de uma determinada fase de um plano semafórico, maior será a sua duração para desafogar o trânsito.
+
+O plano semafórico usado pelo script é o padrão construído pelo próprio sumo quando você designa que em determinado cruzamento haverá um semáforo. O script não se preocupa em criar planos semafóricos e fases, apenas foca em qual fase deverá ter sua duração incrementada ou decrementada de acordo com o caso. É bom destacar que a duração máxima do ciclo é definido pelo sumo na criação do plano. 
+
+===Exemplo de uso===
+O script se encontra disponível na pasta compartilhada Sumo (no dropbox) em Controle Semafórico > Algotimo Guloso. Há também nesta mesma pasta um arquivo com mais detalhes sobre o algoritmo. Este arquivo pode ser baixado [http://www.4shared.com/office/cwEcumRS/Algoritmo_guloso_-_traffic_lig.html? aqui].
+
+A seguir pelo terminal um exemplo de uso:
+    python trocaTempo.py -c 'Rede6x6Cheia.sumo.cfg' -n 'Rede6x6.net.xml' -p 8813 -e 400
+    
+OBS:
+Verifique se possui todas as bibliotecas devidamente configuradas.
