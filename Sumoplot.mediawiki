@@ -60,11 +60,10 @@ python sumoplot.py -h
 Um exemplo de chamada com os 3 parâmetros é como abaixo:
 <pre>
 python sumoplot.py --net <net file path> --edge-all --step-limit <number> --step-start <number> --step-end <number>
-
 ou
-
 python sumoplot.py -n <net file path> -ea -sl <number> -ss <number> -se <number>
 </pre>
+
 '''Observação:''' Não esqueça de levar em conta o intervalo dos limites, em casos de intervalos errados o programa irá executar com sua configuração padrão.
 
 
