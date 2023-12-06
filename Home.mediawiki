@@ -42,13 +42,13 @@ saber sobre o Maslab.
 == A) Assuntos práticos ==
 
 * As máquinas do Maslab estão instaladas no laboratório 203 do prédio 43425. Elas contam com sistema operacional Ubuntu Desktop. Além disso, o Maslab possui um servidor (Gauss), onde, além de backups e arquivos de interesse do laboratório, também estão centralizados os diretórios '/home' de todos os usuários do Maslab. Não confundir este serviço com o provido pela Adm. Rede do INF (servidora portal).
-* Para obter um usuário no servidor do Maslab (máquina com nome Gauss) solicite aos antigos integrantes do grupo para que se crie um novo usuário. Ver [https://wiki.inf.ufrgs.br/Maslab_FAQ#Como_obter_minha_conta_no_servidor_do_Maslab.3F_.28como_criar_um_usu.C3.A1rio_novo.3F.29 Como criar um novo usuário?] no FAQ.
-* Mantenha seus dados e contatos atualizados. Ver [https://wiki.inf.ufrgs.br/Maslab_FAQ#Como_inserir.2Fatualizar_meus_dados_pessoais.3F Como Atualizar meus dados pessoais?]
+* Para obter um usuário no servidor do Maslab (máquina com nome Gauss) solicite aos antigos integrantes do grupo para que se crie um novo usuário. Ver [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Como_obter_minha_conta_no_servidor_do_Maslab.3F_.28como_criar_um_usu.C3.A1rio_novo.3F.29 Como criar um novo usuário?] no FAQ.
+* Mantenha seus dados e contatos atualizados. Ver [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Como_inserir.2Fatualizar_meus_dados_pessoais.3F Como Atualizar meus dados pessoais?]
 <!--* Os atuais membros do Maslab podem ser vistos na página do grupo em [http://www.inf.ufrgs.br/maslab/maslab/ People] -->
-* É necessário [https://wiki.inf.ufrgs.br/Maslab_FAQ#Como_criar_e_compartilhar_sua_agenda.3F compartilhar a agenda] com a orientadora. 
-* É necessário enviar um relatório semanal para a orientadora, conforme descrito na seção [https://wiki.inf.ufrgs.br/Maslab_FAQ#Como_preparar_relat.C3.B3rios_semanais.3F Como preparar relatórios semanais?].
+* É necessário [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Como_criar_e_compartilhar_sua_agenda.3F compartilhar a agenda] com a orientadora. 
+* É necessário enviar um relatório semanal para a orientadora, conforme descrito na seção [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Como_preparar_relat.C3.B3rios_semanais.3F Como preparar relatórios semanais?].
 * É necessário registrar em ata os assuntos tratados em reunião. 
-* Há diversos repositórios github do Maslab em [https://github.com/maslab-ufrgs maslab-ufrgs] que se encontram classificados em [https://wiki.inf.ufrgs.br/Guia_de_ferramentas_do_Maslab_no_github Guia de ferramentas do Maslab no github]
+* Há diversos repositórios github do Maslab em [https://github.com/maslab-ufrgs maslab-ufrgs] que se encontram classificados em [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Guia-de-ferramentas-do-Maslab-no-github Guia de ferramentas do Maslab no github]
 
 '''Política de uso dos laboratórios'''
 
@@ -64,9 +64,9 @@ saber sobre o Maslab.
 '''Escrita Científica (relatórios, monografias, etc.) e Documentos LaTeX'''
 
 * LaTeX é o que preferimos usar para redigir textos.
-* Para se familiarizar com escrita científica, acesse [https://wiki.inf.ufrgs.br/Maslab_FAQ#Como_escrever_documentos_t.C3.A9cnicos_e_cient.C3.ADficos.3F Como escrever documentos técnicos e científicos]
+* Para se familiarizar com escrita científica, acesse [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Como_escrever_documentos_t.C3.A9cnicos_e_cient.C3.ADficos.3F Como escrever documentos técnicos e científicos]
 * Os trabalhos produzidos no âmbito do Instituto de Informática devem ser formatados de acordo com a natureza dos documentos. Use as seguintes [https://github.com/schnorr/infufrgs classes LaTeX] para tanto.
-* Citações bibliográficas em formato [https://wiki.inf.ufrgs.br/Maslab_FAQ#Banco_de_BibTeX_no_Dropbox bibtex são armazenadas no Overleaf] (atenção, esta política mudou em '''fevereiro de 2021''') mas o acesso é restrito e deve ser solicitado. Leia com atenção a [https://wiki.inf.ufrgs.br/Maslab_FAQ#BibTeX seção] correspondente na FAQ sobre o uso das referências.
+* Citações bibliográficas em formato [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#Banco_de_BibTeX_no_Dropbox bibtex são armazenadas no Overleaf] (atenção, esta política mudou em '''fevereiro de 2021''') mas o acesso é restrito e deve ser solicitado. Leia com atenção a [https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Maslab-FAQ#BibTeX seção] correspondente na FAQ sobre o uso das referências.
 * É comum utilizarmos no Maslab o serviço virtual [https://www.overleaf.com/ overleaf] para o compartilhamento dos documentos em LaTeX.
 
 == B) Literatura básica sobre trânsito e machine learning ==
