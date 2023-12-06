@@ -1,10 +1,6 @@
 '''Sumoplot''' é uma ferramenta auxiliar que realiza um trabalho paralelamente ao simulador [[SUMO]]. Extraindo dados da simulação é possível gerar arquivos de saída para diversas categorias de informação. Atualmente as seguintes categorias estão disponíveis: arestas e veículos.
 
-O Sumoplot está disponível no GitHub e pode ser acessado através do seguinte endereço:
-
-<pre>
-https://github.com/maslab-ufrgs/sumoplot
-</pre>
+O Sumoplot está disponível no GitHub e pode ser acessado através do seguinte [https://github.com/maslab-ufrgs/sumoplot endereço]
 
 Seu funcionamento pode ser feito em conjunto com outros scripts utilizando-se do [[TraCI_Hub]].
 
