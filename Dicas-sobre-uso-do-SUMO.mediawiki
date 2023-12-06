@@ -1,0 +1,800 @@
+O objetivo dessa página é de gerar uma documentação complementar à wiki do SUMO,
+dando informações úteis aprendidas na prática, explicações ''breves'' e ''gerais'' para 
+conceitos bastante usados ou difíceis de encontrar na documentação original
+e prover links para as explicações e especificações mais detalhadas.
+
+A ordem recomendada de consulta é (parando assim que a informação for encontrada):
+# Aqui
+# [https://sumo.dlr.de/docs/ Documentação oficial]
+# [http://sourceforge.net/apps/mediawiki/sumo/index.php?title=SUMO_User_Documentation Wiki oficial]
+
+
+=Instalação=
+
+Algumas dicas mais diretas que [http://sourceforge.net/apps/mediawiki/sumo/index.php?title=InstallingSumo as da wiki do SUMO]
+para instalação em algumas plataformas
+
+==Kubuntu 10.04 32-bit==
+
+* Instalar as dependências:
+
+OBS: o exemplo usa o aptitude, mas pode-se usar o gerenciador de pacotes preferido
+(apt-get, KPackageKit, Muon, Synaptic...)
+   sudo aptitude install libtool libgdal1-dev proj libxerces-c2-dev
+   sudo aptitude install libfox-1.6-dev libgl1-mesa-dev libglu1-mesa-dev 
+* Criar link de uma das libs com o nome esperado
+   cd /usr/lib; sudo ln -s libgdal1.6.0.so libgdal.so
+* Extrair o tarball que contém o source e entrar no diretório
+   tar xzf sumo-src-<version>.tar.gz
+   cd sumo-<version>/
+* Gerar o makefile correto para a máquina
+   ./configure --with-fox-includes=/usr/include/fox-1.6 --with-gdal-includes=/usr/include/gdal \
+               --with-proj-libraries=/usr --with-gdal-libraries=/usr --with-proj-gdal
+* Compilar o programa
+   make
+* Colocar os binários à disposição. Há três alternativas:
+** Adicionar o caminho para os binários à variável ''$PATH'' (usando o ''~/.bashrc'' ou ''~/.profile'')
+** Adicionar links para os binários em algum diretório pertencente ao ''$PATH''
+** Instalar globalmente na máquina (não recomendado nas máquinas do MASLAB) com ''sudo make install''. OBS: ''sudo'' é '''importante''' pois os executáveis serão colocados em diretórios do ''root''.
+
+=Rede=
+
+A rede de trânsito passada para a simulação é definida em um formato de XML
+específico do SUMO (descrição mais detalhada 
+[https://sumo.dlr.de/docs/Networks/SUMO_Road_Networks.html aqui]).
+Tal formato '''não deve''', em geral, ser manipulado diretamente.
+
+==Definição da Rede==
+
+Nesta seção, serão discutidos 3 modos de definição de rede:
+
+*Manual via arquivos de descrição do SUMO
+*Automática via geração procedural
+*Importação de mapas reais com o OpenStreetMaps.
+
+===Arquivos de descrição do SUMO===
+
+O SUMO possui um formato mais descritivo para a definição de redes, que consiste
+em arquivos de definição de nodos e outros de arestas (ruas). Também pode-se usar
+arquivos de descrição de conexões para detalhar os cruzamentos. Mais informações
+sobre esses formatos 
+[https://sumo.dlr.de/docs/Networks/PlainXML.html aqui].
+
+O NETCONVERT permite gerar um arquivo de rede a partir dos arquivos de descrição, e também o contrário: pode-se
+transformar um arquivo de rede em arquivos de descrição para modificá-lo.
+
+===Geração Procedural===
+
+O SUMO possui um utilitário chamado NETGENERATE que cria redes de tráfego automaticamente. O utilitário fornece três topologias: grade, teia e aleatória. É possível configurar diversos parâmetros para cada topologia, bem como colocar semáforos nas mesmas.
+
+As próximas linhas descrevem a chamada para geração procedural padrão dos tipos de rede suportados pelo NETGENERATE. Para consultar todas as opções disponíveis por esse utilitário, inclusive os valores padrão para as opções que não forem explicitadas, consulte a [https://sumo.dlr.de/docs/netgenerate.html documentação oficial].
+
+O NETGENERATE se localiza no diretório ''bin'' dentro do diretório principal do SUMO. Os comandos abaixo assumem que o usuário está no diretório bin, ou que o diretório esteja no PATH do interpretador de comandos.
+
+*Topologia de grade: com a chamada abaixo, o NETGENERATE irá criar uma rede em grade 5x5 em um arquivo chamado grid.net.xml:
+<pre>$ netgen -g --grid.number 5 -o grid.net.xml</pre>
+*Topologia de teia: com a chamada abaixo, cria-se uma teia consistindo de 5 hexágonos concêntricos, tendo seus vértices conectados em direção ao centro. A rede será salva no arquivo spider.net.xml
+<pre>$ netgen -s --spider.arm-number 6 --spider.circle-number 5 -o spider.net.xml</pre>
+*Topologia aleatória: a chamada abaixo cria uma rede aleatória com 1000 edges e a salva no arquivo random.net.xml
+<pre>$ netgen -r --rand.iterations 1000 -o random.net.xml</pre>
+
+
+
+===OpenStreetMaps===
+
+Esta seção apresentará um exemplo de importação uma rede do OpenStreetMap para o SUMO, desde a seleção da área a ser exportada até a filtragem de vias indesejadas e conversão para formato do SUMO. O [http://sumo.sourceforge.net/doc/current/docs/userdoc/Tutorials/Import_from_OpenStreetMap.html tutorial oficial] também pode ser consultado, mas ele não apresenta a parte da filtragem.
+
+====Escolha da área====
+# Entre no [http://www.openstreetmap.org/ site do OpenStreetMap] e navegue até a área que deseja exportar. Clique em 'Exportar'.
+# Clique em 'Selecionar manualmente uma área diferente' para escolher uma área no mapa visualizado
+# Selecione a área que deseja exportar no mapa
+# Em 'Formato a exportar' selecione 'Dados XML OpenStreetMap'
+# Clique em exportar e salve o arquivo no diretório de sua preferência.
+
+A figura abaixo ilustra o procedimento.
+
+[[Arquivo:osmUsage.png|500px|border]] 
+
+Neste tutorial, o mapa utilizado corresponde à área destacada na figura seguinte. Caso deseje continuar o tutorial utilizando exatamente a área destacada na figura, o download do arquivo .osm correspondente pode ser feito [https://www.dropbox.com/s/ybqflg3vlowutac/poaTest.osm neste link].
+
+[[Arquivo:poaTest.png|400px|border]]
+
+====Filtragem====
+
+Caso seja necessário remover vias indesejadas e nós intermediários que ajudam a descrever as curvas, use o Filtro OSM. Instruções de uso podem ser encontradas na página do [[Filtro OSM]].
+
+Neste tutorial, o mapa original (que pode ser obtido  [https://www.dropbox.com/s/ybqflg3vlowutac/poaTest.osm neste link]). Será filtrado da seguinte forma, através do [[Filtro OSM]]:
+
+* Serão mantidas as vias primárias (primary) e secundárias (secondary).
+* Links intermediários de geometria serão removidos (Remove Geometry) do Filtro OSM.
+
+Após filtragem, a rede deve ficar como a exibida na figura abaixo (visualização pelo [http://josm.openstreetmap.de JOSM]). O arquivo .osm correspondente à rede da figura pode ser baixado [https://www.dropbox.com/s/k0wigueav3jka62/poaTest_filtered.osm neste link].
+
+[[Arquivo:poaTestFiltered.png|400px]]
+
+====Ajustes finais====
+
+Após filtrar as vias indesejadas, pode ser necessário algum ajuste final na rede. Nesse caso, use o [http://josm.openstreetmap.de JOSM]. Ele exibe a rede de tráfego e permite a sua edição.
+
+====Conversão====
+
+Para converter um arquivo .osm em para o formato do SUMO, o NETCONVERT deve ser utilizado. O uso básico pode ser feito como no exemplo abaixo:
+
+<pre>netconvert --osm [ARQUIVO_OSM] -o [ARQUIVO_SUMO]</pre>
+
+Para uma descrição completa do netconvert e todas as suas opções, consulte a [https://sumo.dlr.de/docs/netconvert.html documentação oficial].
+
+Para a rede deste tutorial, o seguinte comando deve ser utilizado (terminal aberto no diretório onde o arquivo .osm filtrado se localiza):
+
+<pre>netconvert --osm poaTest_filtered.osm -o poaTest.net.xml</pre>
+
+O NETCONVERT pode emitir alguns warnings sobre semáforos. Mesmo assim, a rede é convertida com sucesso.
+
+Se todos os passos foram executados corretamente, a rede de tráfego ao ser aberta no SUMO ficará como a da figura abaixo. O arquivo correspondente pode ser obtido [https://www.dropbox.com/s/0dwu9clli0l5vkb/poaTest.net.xml neste link]. 
+
+[[Arquivo:PoaTestSumo.png|300px|border]]
+
+Note que este tutorial tratou apenas da conversão da rede de tráfego e não da solução de eventuais defeitos que podem aparecer ao tentar gerar as viagens dos veículos em uma rede convertida. Caso isso ocorra, consulte [[Dicas_sobre_uso_do_SUMO#Correção_de_Defeitos]].
+
+====Notas====
+
+* Caso haja especificação do número de lanes em uma way do OSM, o NETCONVERT gera edges consistentes com isso, em configurações simples. Se a way for two-way, o número de lanes especificado é o total, logo cada uma das edges geradas (uma em cada sentido) terá metade desse número.
+
+* Cada edge gerada terá tipo consistente com sua tag OSM de ''highway''. Uma ''highway residential'', por exemplo, terá tipo ''highway.residential''. Assim, pode-se definir um [https://sumo.dlr.de/docs/SUMO_edge_type_file.html arquivo de tipos de edges] definindo características padrão, como número de lanes.
+
+==Traffic Lights==
+
+Cada formato de importação de rede tem sua maneira de sinalizar
+a existência de traffic lights em um cruzamento (ver a documentação
+do formato utilizado). Quando o formato não possui informações sobre
+os planos semafóricos, o NETCONVERT cria planos automaticamente.
+
+A cada momento, o semáforo tem uma ''fase'' ativa: uma configuração
+de verdes/amarelos/vermelhos. Uma sequência de fases, associadas a suas
+durações, forma um ''plano'' semafórico, ou ''programa''. Um semáforo
+pode ter diversos programas disponíveis, mas a cada momento usa um só.
+
+Novos planos semafóricos podem ser criados em um arquivo adicional,
+conforme o formato descrito
+[https://sumo.dlr.de/docs/Simulation/Traffic_Lights.html aqui].
+Recomenda-se usar o formato csv para gerar os arquivos adicionais.
+
+A mesma sintaxe pode ser usada para modificar os planos no arquivo de
+rede (já no formato interno do SUMO), passando-o ao NETCONVERT junto
+com um arquivo de tllogic (opção --tllogic-files). A sintaxe para
+definição de tllogics é a mesma dos arquivos adicionais. O SUMO
+parece usar o plano de ID="0" como default para cada semáforo.
+
+==Correção de Defeitos==
+===Cruzamentos complexos com vários nodes===
+
+Algumas redes apresentam junctions muito próximas e que poderiam ser eliminadas, contudo acabam sendo mantidas na rede e com isso algumas ruas muito pequenas ficam entre elas, sendo que nesses casos poderiam ser ignoradas. Notar isso é possível apenas visualizando os nodes que estão obtendo grande quantidade de teleportes, pois é em geral por causa dessas situações.
+
+Essas junctions "confusas" são comuns na importação de arquivos OSM. O maior problema é que as ruas
+pequenas enchem facilmente e suas filas podem bloquear o cruzamento, favorecendo deadlocks e prejudicando
+a passagem de outros veículos.
+
+Um exemplo disso:
+
+[[Arquivo:NodesSeprados.jpg]]
+
+
+
+
+Para alterar isso podemos usar o comando --junctions.join, que unifica junctions cuja distância entre si é
+muito pequena (a "distância-limite" é um parâmetro). No caso do exemplo anterior, o trecho fica da seguinte forma:
+
+
+
+
+[[Arquivo:NodesJuntos.jpg]]
+
+====Vantagens e Desvantagens====
+
+Entre as principais qualidades da rede com o uso do --junction.join está o fato de redução das rotas em geral. Isso torna um pouco mais legível e mais claro no caso de ser necessário fazer algumas rotas por definição direta por extensão.
+
+Por outro lado, eventualmente gerar uma rota com --junction.join pode fazer algumas '''conexões desaparecerem''', sendo necessário refazê-las à mão, o que pode ser muito trabalhoso em redes extensas (e exige mais um "passo" de revisão).
+
+===Conexões erradas nas junctions===
+Como principal problema para usar o junction.join é o fato de algumas conexões reaizadas pelo SUMO simplesmente se perderem, e posteriormente ser necessário realizar algumas modificações na rede com arquivos auxiliares para refazer tais conexões entre as edges e junctions. Essas conexões que estão faltando não possuem em geral nenhuma forma otimizada de serem encontradas, mas realizando algumas simulações e observando os veículos e suas rotas, eventualmente visualizamos veículos que estão fazendo uma rota claramente mais longa por causa de conexões que tornam sua rota maior.
+
+Para criar essas conexões que faltam, você deve incluir um arquivo .con ao passar a rede, e nesse arquivo dizer ao SUMO que essa ligação deve ser criada.
+Exemplo de arquivo .con:
+   <connections>
+             <connection from="Edge1" to="Edge2" fromLane="0" toLane="0"/>
+             <connection from="Edge1" to="Edge2" fromLane="1" toLane="1"/>
+   </connections>
+
+Como é possível observar no exemplo, as conexões são realizadas lane a lane, e se as ruas não estiverem ligadas ao mesmo node o netconvert apresentará um erro e não realizará a conexão.
+
+Para usar o netconvert para fazer as conexões use o comando:
+   netconvert -s ArquivoDeRede.net.xml -x ArquivoDeConexões.con.xml -o NovoArquivoDeRede
+
+Como principal vantagem, está a maior facilidade em lidar com rotas de veículos que necessitem ser geradas a mão, pois o temos menos ruas para incluir e sem o join algumas ruas podem ser minúsculas entre algumas juntions, tornando uma rota muitas ilegível caso necessário fazer uma revisão de para onde vai cada veículo que foi definido dessa forma.
+
+Mais informações a respeito de conections na página do SUMO [https://sumo.dlr.de/docs/Networks/PlainXML.html aqui]
+
+===Rede desconexa===
+as redes que usamos em nossas simulações de cidades reais, passam pelo filtro OSM[http://wiki.inf.ufrgs.br/Filtro_OSM]
+Na maior parte das redes que filtramos, deixamos de incluir diversas ruas para não poluir de mais e simplificar a simulação. Contudo, isso gera alguns problemas, como o fato de que algumas redes deixam de ter ruas residenciais que faziam ligações entre ruas importantes criando muitos engarrafamentos em ruas que diversas vezes não tem tanta demanda. Dessa forma, muitas vezes é interessante incluir algumas ruas para balancear um pouco a simulação. Para criar uma rua em uma rede já existente usamos um arquivo como o exemplo:
+   <edges>
+        <edge id="NovaEdge1" from="Node1" to="Node2" numLanes="2"/>
+        <edge id="NovaEdge2" from=Node3" to="Node4" numLanes="2"/>
+   </edges>
+
+Com esse arquivo, podemos gerar uma nova rede usando:
+  netconvert -s ArquivoDeRede.net.xml -e ArquivoDeEdges.edg.xml -o NovoArquivoDeRede
+
+Ainda assim, nessa nova rede gerada faltarão conexões, pois as ruas que se conectariam a nova rua criada ainda não estão se ligando, sendo necessário dizer explicitamente para o netconvert que você deseja realizar essa conexão usando um arquivo .con, como o exemplo mostrado anteriormente.
+
+=Demanda=
+
+A demanda são os veículos que utilizam a rede de trânsito para se locomover. Esta seção mostra como definir a demanda para veículos individuais e para transporte público.
+
+Para usar os métodos de definição de demanda que o SUMO fornece, algumas definições básicas são necessárias:
+
+*Viagem: uma viagem (trip) consiste da locomoção de um veículo de uma edge de origem, uma de destino e o instante de partida.
+*Rota: uma rota, além das edges de origem e destino, contém todas as edges intermediárias pelas quais o veículo irá passar.
+
+No SUMO não há separação entre motorista e veículo, isto é, a entidade 'vehicle' não
+é apenas um sensor (contendo posição, velocidade, etc...) mas também é responsável
+pelas decisões ao longo da simulação. Além disso, em cada momento, o veículo possui apenas uma rota (e por padrão a mantém
+durante toda a simulação). 
+
+O SUMO usa '''rotas''' como definição do movimento dos veículos. Como entrada da simulação, deve-se fornecer um arquivo que contenha todas as edges pelas quais cada veículo irá passar. Gerar manualmente um arquivo como esse para muitos  veículos em uma rede de tráfego grande seria inviável. Portanto, além do modo manual, o SUMO disponibiliza diversos outros métodos e utilitários para geração do arquivo de rotas. Nesta página, os seguintes modos são descritos:
+
+*Manual (Formato nativo do SUMO)
+*Flows e trips (DUAROUTER)
+*Turning Probabilities (JTRROUTER)
+*Demanda aleatória
+*Matrizes OD (OD2TRIPS)
+*Rotas a partir de medidas de sensores (DFROUTER)
+
+==Formato nativo do SUMO==
+
+O SUMO recebe sempre arquivos de rotas para definir os veículos da simulação.
+Seu formato é mais bem detalhado na [https://sumo.dlr.de/docs/Definition_of_Vehicles,_Vehicle_Types,_and_Routes.html documentação oficial]. 
+
+Em geral, manipular esses arquivos diretamente '''não é a melhor maneira de definir a demanda'''.
+Ver as demais maneiras de fazê-lo.
+
+Abaixo há breves descrições de cada elemento.
+
+===Veículos===
+
+Cada veículo possui uma rota que define o caminho que ele segue durante a simulação. Alem disso podemos definir algumas características individuais de cada um, alem de encaixar ele em um '''vType''' já definido. '''depart''' é o step em que o carro será emitido na rede na primeira '''edge''' de sua '''route'''.
+Exemplos de definição de veículo é:
+
+   <vehicle id="0" type="type1" route="route0" depart="0" color="1,0,0"/>
+   <vehicle id="1" type="type1">
+      <route edges="beg middle end rend"/>
+   </vehicle>
+
+Rotas citadas por id precisam estar definidas antes do veículo que as usa, e o veículo é removido da rede
+ao chegar no '''início da ultima edge'''.
+
+===Vehicle Types===
+Os tipos de cada veículo define propriedades para um tipo, por exemplo ônibus ou carros normais.
+
+Um exemplo de definição de um tipo de veículos é:
+
+ <routes>
+   <vType id="type1" accel="0.8" decel="4.5" sigma="0.5" length="7.5" maxSpeed="70"/>
+ </routes>
+
+Tendo definido o tipo de veículo, podemos criar um veículo individual que tenha as características básicas definidas pelo type.
+
+===Rotas===
+
+As edges de uma rota '''precisam ter ligação''', do contrário será considerada inválida. 
+Veículos são removidos da rede ao chegar no '''inicio da ultima edge''' da rota.
+
+
+==Flows e Trips (DUAROUTER)==
+
+Flows (fluxos) são grandes quantidades de veículos que compartilham a mesma rota. Informações detalhadas podem ser encontradas na [https://sumo.dlr.de/docs/Demand/Shortest_or_Optimal_Path_Routing.html documentação oficial]
+sobre trips e flows.
+
+Um exemplo de definição de flows é:
+
+   <flows>
+     <flow id="0" from="edge0" to="edge1" begin="0" end="3600" no="100"/>
+   </flows>
+
+Ao definir '''from''' e '''to''' o DUAROUTER '''automaticamente''' gera uma rota seguindo o caminho mais curto. '''no''' é abreviação de number, portanto é equivalente a quantidade de veículos que será emitida durante o espaço de tempo definido por '''begin''' e '''end'''.
+
+O arquivo flow é passado ao DUAROUTER da seguinte forma
+   duarouter --flow-files <FLOW_DEFS> --net-file <SUMO_NET> \
+             --output-file MySUMORoutes.rou.xml -b <UINT> -e <UINT>
+
+Um exemplo: considere que ''from'' e ''to'' acima são: from="A" to="Z"
+Isto geraria uma rota com o seguinte formato:
+
+   <routes>
+     <vehicle id="1" depart="0.00" period="1.00">
+       <route edges="A B C [...] Z"/>
+     </vehicle>
+     <vehicle id="2" ...
+   
+   </routes>
+
+==Turning Probabilities (JTRROUTER)==
+
+'''JTRROUTER''' é usado para definir rotas aleatoriamente, em vez de pelo caminho mais curto. Para isso,
+cada veículo parte de uma ''source'' e escolhe repetidamente a próxima edge aleatoriamente (segundo
+''turning probabilities''), até chegar em uma edge que foi escolhida como ''sink'', onde sua rota termina.
+Note que se uma source for também sink, o veículo terá rota com uma única edge e ''será ignorado durante a simulação''.
+
+Os veículos são gerados a partir de flows e trips, utilizando a origem como source e '''ignorando o destino'''.
+As turning probabilities e sinks são definidas em um arquivo separado.
+
+Informações detalhadas podem ser vistas na [https://sumo.dlr.de/docs/Demand/Routing_by_Turn_Probabilities.html documentação oficial].
+
+São necessários três parâmetros:
+* Um arquivo de '''rede'''.
+* Um arquivo com definições de '''flows'''.
+* Um arquivo com as '''turning probabilities'''.
+
+Um exemplo de arquivo com as definições turning probabilities é o seguinte:
+
+   <turn-defs>
+     <interval begin="0" end="3600">
+       <fromedge id="myEdge0">
+         <toedge id="myEdge1" probability="0.2"/>
+         <toedge id="myEdge2" probability="0.7"/>
+         <toedge id="myEdge3" probability="0.1"/>
+       </fromedge>
+   
+       ... any other edges ...
+   
+     </interval>
+   
+     ... some further intervals ...
+   
+     <sink> EDGE_ID </sink>
+     ... further sink definitions ...
+   
+   </turn-defs>
+
+Note que as turning probabilites podem mudar ao longo do tempo, de acordo
+com os '''<interval>'''s em que são definidas.
+
+Definido esse arquivo, podemos passar todos os parâmetros para o JTRROUTER:
+
+   jtrrouter --flows=FLOW_DEFS_FILE --turns=TURN_DEFINITIONS_FILE --net=SUMO_NET_FILE \
+             --output-file=FILE -b BEGIN_TIME -e END_TIME
+
+'''OBS:''' Os tempos acima são definidos em segundos, e.g. 0 a 1h: -b 0 -e 3600
+
+==Demanda Aleatória==
+
+Demanda aleatória pode ser criada pelo script '''randomTrips.py'''. O script
+pode ser encontrado no diretório '''tools/trip''' do tarball distribuído com
+o código fonte. A saída do script é um arquivo de trips, que deve ser convertido em rotas
+pelo DUAROUTER antes de usado no SUMO.
+
+'''OBS'''.: Esse script depende do pacote ''sumolib'', que pode ser
+encontrado na pasta '''tools/sumolib'''. Essa pasta deve ser copiada
+para estar acessível ao script (e.g. na mesma pasta que ele).
+
+Há boa [https://sumo.dlr.de/docs/Tools/Trip.html#randomtripspy documentação]
+sobre esse script na wiki do SUMO.
+
+==Matrizes OD (OD2TRIPS)==
+
+Para gerar demanda por meio das matrizes OD usamos o [https://sumo.dlr.de/docs/od2trips.html OD2TRIPS]. Ele requer dois parâmetros:
+* Um arquivo com as definições de '''Distritos'''.
+* Um arquivo com a definição da '''Matriz''' contendo a quantidade de veículos que sairá de cada distrito e para qual distrito se dirigirá.
+
+
+===Distritos===
+Uma área urbana pode ser dividida em distritos (ou centroides ou zonas) de atribuição de tráfego. No mundo real, os distritos são definidos a partir de dados socioeconômicos, densidade populacional, entre outros fatores. 
+
+No SUMO, distritos são chamados de Traffic Assignment Zones (TAZ). Eles agrupam edges da rede de tráfego que por sua vez recebem o papel de origens ou destinos.
+
+Um arquivo de definição de distritos assemelha-se ao exemplo abaixo:
+   <tazs>
+     <taz id="<DISTRICT_ID>">
+       <tazSource id="<EDGE_ID>" weight="<PROBABILITY_TO_USE>"/>
+       ... further source edges ...
+   
+       <tazSink id="<EDGE_ID>" weight="<PROBABILITY_TO_USE>"/>
+       ... further destination edges ...
+     </taz>
+   
+     ... further districts ...
+   
+   </tazs>
+
+Posteriormente, um arquivo irá definir as viagens que serão feitas entre os distritos. Assim, quando uma viagem é feita do distrito A para B, a edge de A que será origem da viagem depende do seu peso (weight) relativo entre os '''tazSource'''s naquele distrito. Analogamente, a edge em B que será o destino da viagem depende do seu peso relativo entre os '''tazSink'''s de B.
+
+A nomenclatura usada para distritos é inconsistente
+com o que usamos no Itsumo. Os chamados "district
+sources" (tazSource) e "district sinks" (tazSink) são,
+na verdade, possíveis edges de '''origem''' e 
+'''destino''' dentro do distrito.
+Tais termos não são análogos às sources e sinks no Itsumo.
+
+'''OBS''': Atualmente o SUMO aceita as opções de distrito
+documentadas em sua wiki oficial, porém avisa que estão
+obsoletas.
+
+===Matriz OD===
+
+No mundo real, a partir de dados socioeconômicos, densidade populacional, entre outros fatores, uma tabela, chamada de matriz origem-destino (matriz OD) é construída. Esta matriz ''M'', contém ''I'' linhas (número de distritos de origem) e ''J'' colunas (número de distritos de destino). Cada elemento ''M[i][j]'' representa o número de viagens do distrito i para o distrito ''j'' em um dado intervalo de tempo.
+
+No SUMO, matrizes OD podem ser definidas em diferentes formatos. Para um guia completo, consulte a  [https://sumo.dlr.de/docs/Demand/Importing_O/D_Matrices.html documentação oficial].
+
+Aqui, será dado um exemplo no formato 'O'
+<pre>
+$OR;D2
+* From-Time  To-Time
+0.00 1.00
+* Factor
+1.00
+* some
+* additional
+* comments
+         1          4      500
+         2          4      400
+         3          4      300
+</pre>
+
+*A primeira linha é padrão e não deve ser mudada. No exemplo acima, ela indica que a matriz OD está no formato 'O'.
+*Informações de tempo são dadas no formato HORA.MINUTO e são convertidas para timesteps do SUMO, posteriormente. Por padrão, cada timestep dura 1 segundo. No exemplo acima, serão gerados veículos do timestep 0 até 3599 (do horário de 0:00 até 1:00, excluindo o timestep correspondente ao último horário, que seria o 3600 -- uma hora).
+*O valor do Factor é mantido em 1.00
+*As linhas posteriores indicam, na ordem: ID do distrito origem, ID do distrito destino, número de veículos.
+*Os ID's dos distritos são definidos nos arquivos de [[#Distritos]], descritos anteriormente.
+
+===Exemplo===
+
+[[Arquivo:RoadNetwork.png|border|frame]]
+Será dado um exemplo de geração de demanda por matriz OD em um cenário correspondente à figura. O arquivo .net.xml dessa rede de tráfego para o SUMO pode ser baixado [https://www.dropbox.com/s/84n011yd2zhz2qc/net.net.xml neste link].
+
+As áreas destacadas são os distritos. Os distritos 1, 2 e 3 são origens de viagens e o distrito 4 é destino. As arestas C2-B2, B5-B4 e E1-D1 têm peso maior dentro de seus respectivos distritos (geram mais viagens) e a aresta E4-E5 tem um peso maior no quarto distrito (recebe mais viagens).
+
+A caixa abaixo mostra o conteúdo do arquivo que define esses distritos. Esse conteúdo deve ser salvo em um arquivo de nome gridsumo.taz.xml. Alternativamente, ele pode ser baixado [https://www.dropbox.com/s/qbvw4q24om56p6q/gridsumo.taz.xml neste link].
+<pre>
+<districts>
+	<taz id="1">
+		<tazSource id="B2-B1" weight="1"/>
+		<tazSource id="C2-B2" weight="3"/>
+		<tazSource id="C1-C2" weight="1"/>
+		<tazSource id="C1-B1" weight="1"/>
+	</taz>
+	
+	<taz id="2">
+		<tazSource id="A4-A5" weight="1"/>
+		<tazSource id="A5-B5" weight="1"/>
+		<tazSource id="B5-B4" weight="3"/>
+		<tazSource id="B4-A4" weight="1"/>
+	</taz>
+	
+	<taz id="3">
+		<tazSource id="D2-D1" weight="1"/>
+		<tazSource id="E2-D2" weight="1"/>
+		<tazSource id="E1-E2" weight="1"/>
+		<tazSource id="E1-D1" weight="3"/>
+	</taz>
+	
+	<taz id="4">
+		<tazSink id="E4-E5" weight="6"/>
+		<tazSink id="E5-F5" weight="1"/>
+		<tazSink id="F5-F4" weight="1"/>
+		<tazSink id="F4-E4" weight="1"/>
+	</taz>
+</districts>
+</pre>
+Os '''id'''s correspondem aos do arquivo .net.xml que define a rede de tráfego.
+
+Tendo a rede de tráfego e a definição dos distritos, deve-se criar o arquivo com as viagens entre os distritos. A caixa abaixo apresenta um exemplo de definições de viagens para o cenário de exemplo. O conteúdo deve ser salvo em um arquivo gridsumo.od. Alternativamente, o arquivo pode ser obtido [https://www.dropbox.com/s/n2amhlnirldbriw/gridsumo.od neste link].
+
+<pre>
+$OR;D2
+* From-Time  To-Time
+0.00 1.00
+* Factor
+1.00
+* some
+* additional
+* comments
+         1          4      500
+         2          4      400
+         3          4      300
+</pre>
+
+Este arquivo define a seguinte situação: 500 viagens serão feitas do distrito 1 para 4, 400 viagens de 2 para 4 e 300 viagens de 3 para 4. Todas elas ocorrerão na primeira hora simulada (from-time ~ to-time).
+
+Com todos os arquivos (rede de tráfego, definição de distritos e definição de viagens) no mesmo diretório, o utilitário OD2TRIPS pode ser chamado para gerar o arquivo de rotas do SUMO:
+
+<pre>$ od2trips -n gridsumo.taz.xml -d gridsumo.od -o gridsumo.rou.xml</pre>
+
+A chamada assume que o utilitário OD2TRIPS está no PATH do interpretador. O arquivo gridsumo.rou.xml é gerado (alternativamente, ele pode ser obtido [https://www.dropbox.com/s/99kbqc931b7o4of/gridsumo.rou.xml neste link]). Ele e o arquivo da rede de tráfego devem ser usados para a simulação no SUMO. O arquivo de configuração deve ter o conteúdo:
+<pre>
+<configuration>
+    <input>
+        <net-file value="net.net.xml"/>
+	<route-files value="gridsumo.rou.xml"/>
+    </input>
+</configuration>
+</pre>
+Este arquivo pode ser obtido [https://www.dropbox.com/s/4q8hnvw1k8liokk/grid.sumo.cfg neste link]. Use-o como entrada da simulação no SUMO e observe os veículos surgindo nos distritos de origem e chegando ao distrito de destino.
+
+==Rotas a partir de medidas de sensores (DFROUTER)==
+
+O SUMO pode criar rotas tentando imitar os resultados de medições por detectores de veículos de uma rede de tráfego. [http://en.wikipedia.org/wiki/Induction_loop Sensores de laço indutivo] são um exemplo desses detectores. 
+
+O SUMO fornece o utilitário DFROUTER para calcular rotas de veículos a partir de medições reais. Um exemplo de uso do DFROUTER é dado abaixo. Mais informações podem ser encontradas na
+[https://sumo.dlr.de/docs/Demand/Routes_from_Observation_Points.html documentação oficial].
+
+===Pré-requisitos===
+Para o DFROUTER gerar a demanda a partir de dados de sensores, as seguintes definições são necessárias:
+* Mapa da rede de tráfego (deve ter pontos de saída e entrada de veículos -- on/off-ramps)).
+* Um arquivo com os detectores do mapa.
+* Um arquivo com as medições dos detectores.
+
+Os pontos do mapa de entrada e saída de veículos são edges nas quais um dos nós é de grau 1. 
+
+===Exemplo de uso do DFROUTER===
+
+IMPORTANTE: o posicionamento dos detectores, as medições e a própria topologia da rede não têm compromisso com a realidade. O objetivo do exemplo é mostrar o funcionamento do DFROUTER.
+
+O exemplo de uso do DFROUTER será executado no mapa abaixo. As edges de entrada e saída de veículos são A0-A1, A1-AA1, AA6-A6, A6-A7, F6-G6, F7-F6, F1-F0 e G1-F1. Essas edges estão destacadas com os retângulos verdes, vermelhos e amarelos, que serão explicados posteriormente.
+
+O arquivo dessa rede de tráfego pode ser obtido [https://www.dropbox.com/s/u9ofzcxedqc2rk7/rampgrid.net.xml neste link].
+
+[[Arquivo:Rampgrid.png|border]]
+
+'''Detectores'''
+
+Na rede de exemplo, os detectores estão localizados nas edges de entrada/saída (A0-A1, A1-AA1, AA6-A6, A6-A7, F6-G6, F7-F6, F1-F0 e G1-F1) e também em B3-C3 e E4-E5. O arquivo que define esses detectores é dado abaixo. Copie o conteúdo e salve-o como rampdetectors.xml:
+
+<pre>
+<detectors>
+	<detectorDefinition id="A6-A7" lane="A6-A7_0" pos="50"/>
+	<detectorDefinition id="AA6-A6" lane="AA6-A6_0" pos="50"/>
+	<detectorDefinition id="A0-A1" lane="A0-A1_0" pos="50"/>
+	<detectorDefinition id="A1-AA1" lane="A1-AA1_0" pos="50"/>
+	<detectorDefinition id="F6-G6" lane="F6-G6_0" pos="50"/>
+	<detectorDefinition id="F7-F6" lane="F7-F6_0" pos="50"/>
+	<detectorDefinition id="F1-F0" lane="F1-F0_0" pos="50"/>
+	<detectorDefinition id="G1-F1" lane="G1-F1_0" pos="50"/>
+	<detectorDefinition id="B3-C3" lane="B3-C3_1" pos="50"/>
+	<detectorDefinition id="E4-E5" lane="E4-E5_1" pos="50"/>
+</detectors>
+</pre>
+
+Note que é necessário especificar o identificador da faixa em que o detector se localiza. Não é necessário dizer quais detectores são os de origem ou destino de veículos. O DFROUTER é capaz de calcular quais são os detectores de origem (source), destino (sink) e passagem (in-between). Na figura acima, os detectores de origem são os verdes, destino são os vermelhos e os de passagem são os amarelos.
+
+'''Medições'''
+
+É necessário informar ao DFROUTER quandos veículos foram detectados em cada sensor. Um exemplo de arquivo com medições é mostrado abaixo. Copie o conteúdo e salve-o como demand.txt.
+
+<pre>
+Detector;Time;qPKW;vPKW
+A0-A1;0;100;20
+AA6-A6;0;100;20
+F7-F6;0;100;20
+G1-F1;0;100;20
+A6-A7;100;100;20
+F6-G6;100;100;20
+F1-F0;100;100;20
+A1-AA1;100;100;20
+B3-C3;50;100;20
+E4-E5;50;100;20
+</pre>
+
+As quatro colunas desse arquivo mostram o ID do detector, o momento em que as medidas foram feitas (em minutos da simulação), a quantidade de veículos que passaram pelo sensor e a velocidade dos mesmos.
+
+'''Execução do DFROUTER'''
+
+Com os arquivos da rede, dos detectores e das medições, o DFROUTER pode ser chamado da seguinte forma:
+
+<pre>dfrouter -n rampgrid.net.xml -d rampdetectors.xml \
+-f demand.txt --routes-output rampgrid.rou.xml --detector-output detectors.xml \
+--routes-for-all --emitters-output emitters.xml
+</pre>
+
+O significado das opções utilizadas é mostrado abaixo:
+*-n: arquivo da rede
+*-d: arquivo dos detectores
+*-f: arquivo das medições
+*--routes-output: arquivo em que serão escritas as rotas dos motoristas
+*--detector-output: arquivo em que os detectores devidamente classificados (como source/sink/in-between) são escritos
+*--routes-for-all: força o DFROUTER a gerar rotas para os detectores de passagem (in-between) também.
+*--emitters-output: arquivo que define o intervalo de partida dos veículos.
+
+Para informações sobre todos os parâmetros do DFROUTER, consulte a [https://sumo.dlr.de/docs/dfrouter.html documentação oficial].
+
+Com a chamada acima, o DFROUTER irá gerar os seguintes arquivos:
+*detectors.xml:  arquivo com os detectores devidamente classificados (como source/sink/in-between).
+*rampgrid.rou.xml: arquivo com as rotas calculadas entre os detectores da rede.
+*emitters.xml: arquivo com os veículos gerados, baseado nas medidas informadas ao SUMO.
+
+Esses arquivos e o arquivo da rede devem ser usados como entrada para a simulação. O conteúdo de um arquivo de configuração com essas informações é apresentado abaixo. Salve-o como rampgrid.sumo.cfg e use-o para iniciar uma simulação no SUMO.
+
+<pre>
+<configuration>
+    <input>
+        <net-file value="rampgrid.net.xml"/>
+	<additional-files value="rampgrid.rou.xml emitters.xml detectors.xml"/>
+    </input>
+</configuration>
+</pre>
+
+==Quantidade de veículos inseridos==
+
+Uma maneira "quick and dirty" de descobrir quantos veículos serão inseridos na
+simulação é, dado o arquivo foo.rou.xml que os define, rodar o seguinte comando bash:
+
+   grep '<vehicle' foo.rou.xml | wc -l
+
+Isso depende de não haver mais de um veículo por linha (o que todas as ferramentas
+do SUMO geram).
+
+==Transporte Público==
+Em geral usamos arquivos .add (adicionais) para definir as rotas e paradas do ônibus.
+A seguir um exemplo de como definir um veículo de transporte público no SUMO:
+
+   <additional>
+        <busStop id="busstop1" lane="Edge1_0" startPos="700" endPos="720"/>
+        <busStop id="busstop2" lane="Edge3_0" startPos="180" endPos="200"/>
+   
+        <routes>
+               <route id="RouteBusX" edges="Edge1 Edge2 Edge3 Edge4"/>
+        </routes>
+  
+        <vType accel="2.6" decel="4.5" id="Bus" length="15.0" maxSpeed="80.0" sigma="0.0" color="1,1,0"/>
+  
+        <vehicle depart="0" id="BusX" type="Bus" route="RouteBusX" color="1,1,0">
+                <stop busStop="busstop1" duration="20"/>
+                <stop busStop="busstop2" duration="20"/>
+        </vehicle>
+   </additional>
+
+
+Esse trecho a seguir inclui a parada na '''rede''' mas ainda não está na rota do ônibus. startPos é a posição do início da parada e endPos do fim, baseado no tamanho da lane que está a parada. 
+
+ <busStop id="busstop1" lane="Edge1_0" startPos="700" endPos="720"/>
+
+Aqui incluímos no arquivo uma rota para que possamos usar nos veículos.
+
+ <routes>
+       <route id="RouteBusX" edges="Edge1 Edge2 Edge3 Edge4"/>
+ </routes>
+
+Para definir o tipo de veículo como Bus usamos.
+
+ <vType accel="2.6" decel="4.5" id="Bus" length="15.0" maxSpeed="80.0" sigma="0.0" color="1,1,0"/>
+
+
+Por último, estamos no trecho abaixo criando o veículo e incluindo a rota e suas paradas. É necessário verificar se as paradas incluídas realmente estão declaradas na rua certa e se estão na rota do ônibus.
+
+
+ <vehicle depart="0" id="BusX" type="Bus" route="RouteBusX" color="1,1,0">
+                <stop busStop="busstop1" duration="20"/>
+                <stop busStop="busstop2" duration="20"/>
+ </vehicle>
+
+
+
+===Formas de Definir Rotas para Trasportes Públicos===
+
+No momento, só é possível definir rotas para Transporte Público usando a forma extensa, ou seja: declarando cada edge que esta na rota do veículo. Outras formas de demanda não podem ser usadas, provavelmente pois em casos de ônibus estamos lidando com veículos que usam uma determinada rota e não temos como usar um programa para dizer qual é a rota ou gerar ela aleatoriamente.
+
+No entanto, como solução paralela, podemos usar o Duarouter para, nos trechos em que o bus usa o shortest path, criar rotas menores e depois usar na definição do bus. Esse método pode ser bem útil se o veículo costuma seguir em grandes trechos uma linha reta ou mesmo se as edges da rede possuem nomes que podem causar muita confusão.
+
+=Tratamento de Resultados=
+
+O SUMO pode gerar diversas informações sobre a simulação, colocadas em arquivos XML.
+Há [http://sumo.sourceforge.net/doc/current/docs/userdoc/Simulation/Output.html documentação oficial] sobre esses arquivos.
+Para processá-los, pode-se utilizar o módulo python '''sumolib''', distribuído com o SUMO
+na pasta '''tools/sumolib'''.
+
+=Interação online com o SUMO=
+Para possibilitar funcionalidade mais complexa, como agentes semafóricos ou
+motoristas mais complexos, é necessário usar o SUMO como servidor da seguinte
+maneira:
+<pre>sumo [outras opções...] --remote-port PORT</pre>
+
+Também pode-se colocar essa opção no arquivo de configuração (geralmente nome.sumo.cfg),
+que seguiria o formato abaixo. Isso possibilita usar o sumo-gui como servidor.
+
+   <configuration>
+     <!-- Outras opções aqui -->
+     <remote-port v="PORT"/>
+   </configuration>
+
+Ao utilizar essa opção, o SUMO fica completamente "congelado" até que algum outro
+programa se conecte a ele.
+
+==Comunicação através do TraCI==
+Para aproveitar os recursos disponibilizados, deve-se criar um programa ou script 
+que se conecte com o SUMO por sua interface [https://sumo.dlr.de/docs/TraCI.html TraCI].
+Através dela, '''um''' cliente pode se conectar ao SUMO e controlar a simulação.
+
+Há uma documentação bastante clara das [https://sumo.dlr.de/docs/TraCI.html#traci_commands operações disponíveis], porém ela não descreve o uso das APIs para linguagens.
+
+Já existem bibliotecas para isso utilizando Java e Python, e para casos em que performance é
+necessária cogitamos criar, aqui no Laboratório, uma API em C++ (talvez não valha a pena pois o overhead da
+comunicação parece superar o tempo de processamento). Para implementar suporte ao
+TraCI em outras linguagens é necessário entender o [https://sumo.dlr.de/docs/TraCI/Protocol.html protocolo] 
+para comunicação com o servidor.
+
+Uma parte confusa da API é o controle semafórico, descrito abaixo.
+
+Para possibilitar o uso de vários clientes, da forma mais transparente possível, foi criado
+o [[TraCI Hub]].
+
+===Bibliotecas===
+
+====Python====
+O pacote de python para TraCI pode ser obtido, dentro do arquivo de fontes do SUMO, na pasta '''/tools/traci'''. Também pode-se obtê-lo do [http://sumo.svn.sourceforge.net/viewvc/sumo/trunk/sumo/tools/traci/ repositório Subversion]
+no projeto SUMO.
+
+Para utilizar a API, basta importar o pacote traci (a pasta deve estar no ''load path'' do python,
+recomenda-se nos casos simples manter um link simbólico na pasta do script). A documentação
+interna, acompanhada da [https://sumo.dlr.de/docs/TraCI.html#traci_commands documentação de commandos] do TraCI, é suficiente para resolver
+a maior parte das dúvidas '''(usar a função ''help'' no interpretador interativo)'''.
+
+====Java====
+Existe o projeto [http://sourceforge.net/projects/traci4j/ TraCI4J]. Ainda não foi utilizado no laboratório.
+
+====Traci4Matlab====
+O projeto [http://www.mathworks.com/matlabcentral/fileexchange/44805-traci4matlab Traci4Matlab] permite a interação entre código Matlab e SUMO. Apesar de a interface ser baseada em TraCI 6 também funciona na versão 7. Além disso, a ferramenta foi validada pelos autores em diversas versões de Matlab x64. Embora a ferramenta não tenha sido validada em versões x86 do Matlab, os autores incentivam a utilização e relato de eventuais problemas ou limitações.
+
+A sua utilização é bastante simples, como mostra os passos a seguir.
+#Baixe as bibliotecas
+#:Baixe as a biblioteca TraCI4Matlab disponível no [http://www.mathworks.com/matlabcentral/fileexchange/44805-traci4matlab repositório central do Matlab]
+#Descompacte o arquivo baixado
+#:Descompacte o arquivo '''TraCI4Matlab.zip'''
+#::<pre>unzip TraCI4Matlab.zip</pre>
+#Adicione a biblioteca ao Matlab Path
+#:Em seguida, no Matlab, o diretório '''[YOUR_PATH]/Traci4Matlab''' deve ser adicionado ao ''Matlab Path''.
+#:Pronto, agora já é possível utilizar o Traci4Matlab.
+#Exemplo de utilização
+#:No diretório '''[YOUR_PATH]/TraCI4Matlab/examples''' estão disponíveis três exemplos de utilização do TraCI4Matlab. Os exemplos são baseados em tutoriais do SUMO e, para sua utilização, requerem que o tutorial do SUMO [http://http://sumo-sim.org/userdoc/Tutorials/TraCI4Traffic_Lights.html TraCI4Traffic Lights] seja feito anteriormente. 
+#:Para executar o ''traci_test.m'', por exemplo, na janela de comando do Matlab, deve-se utilizar o seguinte comando:
+#::<pre>traci_test.m</pre>
+#:Pronto, o exemplo será executado.
+#Comandos
+#:Os comandos traci possuem a mesma nomenclatura utilizada na versão Python. Por exemplo, para recuperar a lista de veículos na simulação, basta executar o seguinte comando:
+#::<pre>traci.vehicle.getIDList();</pre>
+#:A lista completa de comandos pode ser encontrada junto a [https://sumo.dlr.de/docs/TraCI.html#traci_commands documentação de commandos].
+#'''Importante'''
+#:Em testes realizados no Maslab, o '''Traci4Matlab se mostrou mais lento''' do que a versão Python. Em uma simulação com 38k veículos, utilizando o TraCI apenas para chamar o próximo step, o TraCI4Matlab levou ~10 minutos para concluir uma mesma simulação que, utilizando o cliente TraCI em python, levou ~6 minutos para ser concluída.
+
+===Semáforos===
+
+Para o funcionamento de semáforos, programas e fases, ver [[Dicas sobre uso do SUMO#Traffic Lights]].
+
+O controle semafórico via TraCI é confuso, mas pode ser dividido em três aspectos.
+Todas as variáveis acessadas são descritas na wiki do SUMO:
+[https://sumo.dlr.de/docs/TraCI/Traffic_Lights_Value_Retrieval.html leitura] e
+[https://sumo.dlr.de/docs/TraCI/Change_Traffic_Lights_State.html modificação].
+
+====Lanes Controladas====
+Pode-se consultar as lanes controladas por um semáforo consultando a variável "controlled lanes",
+e as edges pela "controlled links". A lista de lanes pode ser usada para interpretar a string
+que especifica uma fase: a ordem dos caracteres corresponde à ordem das lanes nessa lista.
+
+====Seleção do programa/fase atual====
+As variáveis "program" e "phase" podem ser consultadas e modificadas, escolhendo dentre os
+programas já definidos para um semáforo e dentre as fases do programa atual, respectivamente.
+
+====Definição/Modificação dos programas e fases====
+Para consultar os programas atualmente disponíveis a um semáforo, consulta-se a variável
+"complete definition", que fornece uma lista de programas disponíveis ao semáforo em questão.
+
+Em uma fase, o estado do semáforo é especificado por uma string contendo apenas caracteres
+dentre "gGrRyY", onde letra minúscula indica que veículos devem desacelerar na aproximação.
+Cada caracter na string corresponde a uma lane controlada, na mesma ordem fornecida pela
+consulta a essa variável. Por exemplo: consultando as lanes controladas, a resposta foi
+["A", "B"]; nesse caso, a string "Gr" significa que o sinal está verde para veículos
+na lane "A", e vermelho para os da lane "B".
+
+Para adicionar um programa ao semáforo, basta modificar a variável "complete definition", porém
+não é enviada uma lista de programas, e sim um '''único''' programa que será inserido.
+Para modificar um programa existente, basta inserir uma nova versão com o mesmo ID.
+
+'''OBS:''' adicionar um programa a um semáforo '''modifica''' o programa atual, selecionando o novo.
