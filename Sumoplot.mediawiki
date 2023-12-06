@@ -403,6 +403,5 @@ ou
 python sumoplot.py -n <net file path> -tlh <tlsId1 tlsId3>
 </pre>
 
-=== Completa ===
-Corresponde a união de todas as chamadas anteriores para a categoria dos semáforos.
+
 
