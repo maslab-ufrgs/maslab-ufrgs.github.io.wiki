@@ -215,7 +215,7 @@ Como principal vantagem, está a maior facilidade em lidar com rotas de veículo
 Mais informações a respeito de conections na página do SUMO [https://sumo.dlr.de/docs/Networks/PlainXML.html aqui]
 
 ===Rede desconexa===
-as redes que usamos em nossas simulações de cidades reais, passam pelo filtro OSM[http://wiki.inf.ufrgs.br/Filtro_OSM]
+as redes que usamos em nossas simulações de cidades reais, passam pelo filtro OSM[https://github.com/maslab-ufrgs/maslab-ufrgs.github.io/wiki/Filtro-OSM]
 Na maior parte das redes que filtramos, deixamos de incluir diversas ruas para não poluir de mais e simplificar a simulação. Contudo, isso gera alguns problemas, como o fato de que algumas redes deixam de ter ruas residenciais que faziam ligações entre ruas importantes criando muitos engarrafamentos em ruas que diversas vezes não tem tanta demanda. Dessa forma, muitas vezes é interessante incluir algumas ruas para balancear um pouco a simulação. Para criar uma rua em uma rede já existente usamos um arquivo como o exemplo:
    <edges>
         <edge id="NovaEdge1" from="Node1" to="Node2" numLanes="2"/>
