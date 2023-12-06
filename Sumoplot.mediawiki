@@ -49,3 +49,21 @@ python sumoplot.py -h
 </pre>
 
 
+
+=== Observação sobre as saídas ===
+''Por padrão, toda a execução para as categorias de informação permitidas gera, além daquilo que é pedido, um arquivo genérico que contém médias e desvios padrão dos elementos observados.''
+
+
+== Controle de Iterações ==
+É possível limitar o espaço de tempo das iterações que se deseja extrair informações, nesse caso existem 3 parâmetros configuráveis. Também é possível executar sem essa limitação.
+
+Um exemplo de chamada com os 3 parâmetros é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-all --step-limit <number> --step-start <number> --step-end <number>
+
+ou
+
+python sumoplot.py -n <net file path> -ea -sl <number> -ss <number> -se <number>
+</pre>
+'''Observação:''' Não esqueça de levar em conta o intervalo dos limites, em casos de intervalos errados o programa irá executar com sua configuração padrão.
+
