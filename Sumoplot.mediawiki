@@ -9,3 +9,18 @@ https://github.com/maslab-ufrgs/sumoplot
 Seu funcionamento pode ser feito em conjunto com outros scripts utilizando-se do [[TraCI_Hub]].
 
 Para sua utilização é necessária uma versão do [http://www.python.org/ Python] compatível com a 2.7.* e o módulo [http://www.numpy.org/ numpy].
+
+
+Uma sintaxe da chamada do programa é a seguinte (estando no diretório do sumoplot, e tendo iniciado o simulador SUMO):
+
+<pre>
+python sumoplot.py --net <net file path> --edge-vehicle <edgeId1 edgeId2 edgeId3>
+
+ou
+
+python sumoplot.py -n <net file path> -ev <edgeId1 edgeId2 edgeId3>
+</pre>
+
+; Onde : '''<net file path>''' é o arquivo com a rede a ser simulada;
+: '''<edgeId1 edgeId2 edgeId3>''' é uma lista de identificadores das arestas que se deseja obter informações. Essa lista pode ser vazia, e nesse caso todas as arestas da rede serão avaliadas.
+
