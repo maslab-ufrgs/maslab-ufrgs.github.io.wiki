@@ -320,3 +320,30 @@ ou
 
 python sumoplot.py -n <net file path> -vd <vehicleId1 vehicleId2>
 </pre>
+
+
+=== Tempo de viagem ===
+Corresponde a captação de informações referentes aos veículos que trafegam sobre as arestas, uma análise a nível microscópico onde é captado o tempo de viagem gasto pelo veículo durante a sua rota. A medida inicia a partir do momento em que o veículo é inserido na simulação e termina quando da sua remoção, ou do término da simulação medida.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --vehicle-time <vehicleId9>
+
+ou
+
+python sumoplot.py -n <net file path> -vt <vehicleId9>
+</pre>
+
+=== Rota percorrida ===
+Corresponde a captação de informações referentes aos veículos que trafegam sobre as arestas, uma análise a nível microscópico onde é captada a mudança ou não do comportamento de viagem do veículo. Essa informação muda quando sua rota é alterada, ou quando a simulação termina antes do veículo chegar a seu destino.
+A saída fornecida por esse parâmetro é uma lista contendo as arestas que formavam a última rota prevista para o veículo, e uma lista contendo todas as arestas pelas quais o veículo passou, na ordem início-fim.
+
+Um exemplo de chamada com esse parâmetro é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --vehicle-route <vehicleId1 vehicleId2>
+
+ou
+
+python sumoplot.py -n <net file path> -vr <vehicleId1 vehicleId2>
+</pre>
+
