@@ -391,17 +391,4 @@ Abaixo cada parâmetro de configuração dos semáforos é explicado.
 ==== Plano semafórico ====
 Um plano semafórico consiste em um conjunto de regras de mudança dos sinais de um semáforo, alterando o comportamento do trânsito em determinadas vias. Basicamente é definido por 3 espaços de tempo, com cores indicativas próprias, onde os veículos devem: se mover livremente (cor verde); ter atenção e reduzir sua marcha pois logo haverá uma parada (cor amarela); parar (cor vermelha). Essa alternância permite aos veículos moverem-se nas diferentes direções das vias reduzindo a ocorrência de acidentes.
 
-=== Veículos engarrafados ===
-Corresponde a captação de informações referentes aos veículos que ficaram parados durante a mudança de fase do semáforo (de vermelho para verde), uma análise a nível macroscópico onde são contabilizados, à cada iteração da simulação, o número de veículos que ficaram de alguma forma engarrafados (impedidos de se mover ou com velocidade inferior a 0.1 m/s) em cada uma das vias controladas pelo semáforo.
-
-Um exemplo de chamada com esse parâmetro é como abaixo:
-<pre>
-python sumoplot.py --net <net file path> --tls-halting <tlsId1 tlsId3>
-
-ou
-
-python sumoplot.py -n <net file path> -tlh <tlsId1 tlsId3>
-</pre>
-
-
 
