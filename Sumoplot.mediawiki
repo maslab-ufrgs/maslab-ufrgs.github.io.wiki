@@ -276,3 +276,21 @@ python sumoplot.py --net <net file path> \
     --edge-length <edgeId1 edgeId3> \
     --edge-occupation <edgeId1 edgeId3>
 </pre>
+
+
+== Veículos ==
+Veículos são agentes de tráfego que são usados nas simulações, de forma que possam ser testados comportamentos a nível macroscópico e microscópico.
+
+Um exemplo de chamada com alguns dos parâmetros é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --vehicle-speed <vehicleId1 vehicleId2> --vehicle-time <vehicleId9>
+
+ou
+
+python sumoplot.py -n <net file path> -vs <vehicleId1 vehicleId2> -vt <vehicleId9>
+</pre>
+
+;Onde : '''<net file path>''' é o arquivo com a rede a ser simulada;
+: '''--vehicle-speed''' e '''--vehicle-time''' são categorias possíveis de parâmetros e que estão explicados logo abaixo;
+: '''<vehicleId1 vehicleId2>''' e '''<vehicleId9>''' são listas independentes de identificadores dos veículos que se deseja obter informações. Essa lista pode ser vazia, e nesse caso todos os veículos incluídos na rede serão avaliados.
+
