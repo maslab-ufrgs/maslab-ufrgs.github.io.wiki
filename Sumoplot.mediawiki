@@ -36,3 +36,16 @@ python sumoplot.py -n <net file path> -f
 </pre>
 '''Observação:''' Tome cuidade ao utilizar esse comando sem limitar o número de iterações em uma rede muito grande.
 
+
+Todos os parâmetros possuem uma versão de chamada '''minimalista''' à qual também é incluída nas caixas de exemplo e representa uma versão de chamada onde os parâmetros são encontrados em uma forma reduzida e prática.
+
+Para obtenção de ajuda do programa utilize o comando abaixo:
+<pre>
+python sumoplot.py --help
+
+ou
+
+python sumoplot.py -h
+</pre>
+
+
