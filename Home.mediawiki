@@ -31,7 +31,7 @@ por favor acesse o sistema [http://www.inf.ufrgs.br/maslab/pergamus/pages/p_sear
 
 == Guia de ferramentas do Maslab no github ==
 
-A página do [https://wiki.inf.ufrgs.br/Guia_de_ferramentas_do_Maslab_no_github Guia de ferramentas do Maslab no github]
+A página do [Guia de ferramentas do Maslab no github]
 dá um ''overview'' das ferramentas desenvolvidas pelo Maslab.
 
 = Guia do Novo Bolsista =
