@@ -1,6 +1,6 @@
 ==Material Oficial==
 
-* '''[http://sumo.sourceforge.net Página oficial do SUMO]'''
+* [http://sumo.sourceforge.net Página oficial do SUMO]
 * [http://sumo.sourceforge.net/doc/current/docs/userdoc/SUMO_User_Documentation.html Documentação oficial do SUMO]
 * [http://sourceforge.net/apps/mediawiki/sumo/index.php?title=Main_Page Wiki do SUMO]
 * [http://www.inf.ufrgs.br/maslab/traffic/seeChapter4forSUMO.pdf Trabalho com descrição do SUMO no capítulo 4 (pdf)]
