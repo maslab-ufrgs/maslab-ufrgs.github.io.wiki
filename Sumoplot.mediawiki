@@ -82,3 +82,56 @@ ou
 
 python sumoplot.py -n <net file path> -ea -sl <number>
 </pre>
+
+
+=== Passo inicial ===
+É um valor inteiro maior ou igual a zero, por padrão o programa utiliza 0. Assim iniciará a captação de dados da simulação a partir do valor indicado.
+
+Sua chamada é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-all --step-start <number>
+
+ou
+
+python sumoplot.py -n <net file path> -ea -ss <number>
+</pre>
+
+=== Passo final ===
+É um valor inteiro maior que zero, por padrão o programa utiliza 10000 (igual ao '''Limite máximo'''). Assim irá encerrar a captação de dados da simulação no passo indicado.
+
+Sua chamada é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-all --step-end <number>
+
+ou
+
+python sumoplot.py -n <net file path> -ea -se <number>
+</pre>
+
+=== Passo ilimitado ===
+Ao utilizar essa ''flag'' não haverá controle de parada pela ferramenta Sumoplot, isso ficará a cargo exclusivo do simulador SUMO. Dessa forma, é possivel a execução de simulações de alta dinamicidade que não necessariamente terão um controle de parada especificado.
+
+Sua chamada é como abaixo:
+<pre>
+python sumoplot.py --net <net file path> --edge-all --step-unbounded
+
+ou
+
+python sumoplot.py -n <net file path> -ea -su
+</pre>
+
+== Formatação da saída ==
+Permitimos uma formatação prévia dos dados que são gerados na saída da simulação, podem ser escolhidos três tipos de formatação diferentes no momento.
+São elas: '''tab''' (caractere de tabulação '\t'), '''blank''' (espaço em branco ' ') e '''comma''' (uma vírgula ',').
+
+Um exemplo de seu uso está abaixo:
+<pre>
+python sumoplot.py --net <net file path> --vehicle-speed --separator comma
+
+ou
+
+python sumoplot.py -n <net file path> -vs -s comma
+</pre>
+
+;Onde : '''--separator''' recebe a opção '''comma''', e dessa forma os dados no arquivo de saída serão separados (incluindo cabeçalhos de identificação) por uma vírgula (',').
+
