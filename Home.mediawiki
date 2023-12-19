@@ -122,7 +122,7 @@ Após a leitura básica, uma sugestão é realizar os diversos cursos sobre RL e
 ** Busoniu, L., Babuska, R., & De Schutter, B. (2008):  A comprehensive survey of multiagent reinforcement learning. [http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=4445757&url=http%3A%2F%2Fieeexplore.ieee.org%2Fiel5%2F5326%2F4359283%2F04445757.pdf%3Farnumber%3D4445757 IEEE Transactions on Systems, Man, And Cybernetics-Part C: Applications and Reviews, 38 (2), 2008.] ou, numa versão [http://resolver.tudelft.nl/uuid:4c7d3b49-06fc-400c-923e-3903b8d230fe tech. report (single column)]
 ** Dom Huh, Prasant Mohapatra (2023): Multi-agent Reinforcement Learning: A Comprehensive Survey; [https://arxiv.org/abs/2312.10256]
 **  K. Tuyls and G. Weiss (publicado em Ai Magazine 33(3):41-52, 2012): [https://www.researchgate.net/publication/255739006_Multiagent_Learning_Basics_Challenges_and_Prospects Multiagent Learning: Basics, Challenges, and Prospects]
-** [http://www.cs.utah.edu/~tch/CS6380/resources/Neto-2005-RL-MAS-Tutorial.pdf Neto, G. (2005). From single-agent to multi-agent reinforcement learning: Foundational concepts and methods. Learning theory course]
+** Neto, G. (2005). From single-agent to multi-agent reinforcement learning: Foundational concepts and methods. Learning theory course. [http://www.cs.utah.edu/~tch/CS6380/resources/Neto-2005-RL-MAS-Tutorial.pdf  ]
 ** Algumas lectures do curso [https://www.udacity.com/course/reinforcement-learning--ud600 Reinforcement Learning UD600] (Udacity)
 ** Multiobjective RL (including planning, i.e., focus on MDP, not necessarily RL): [https://arxiv.org/abs/2103.09568 survey and practical guide]
 
